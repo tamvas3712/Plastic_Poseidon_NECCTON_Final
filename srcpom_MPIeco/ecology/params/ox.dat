@@ -1,0 +1,20 @@
+!***********************************************************************
+!*  FILE:  ox.dat                                                     **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+! def-int-par
+    iswO2X = 1
+    iswCO2X= 1
+    write(*,*)'CO2',iswCO2X
+! def-par
+! relative rate  of reaeration (1/m)
+    ct0X    =  0.023
+
+    iswASFLUX = 2
+!        iswASFLUX = 1
+    iswtalk=1

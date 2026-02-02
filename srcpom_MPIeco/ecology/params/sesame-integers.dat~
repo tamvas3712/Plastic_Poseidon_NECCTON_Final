@@ -1,0 +1,261 @@
+*------------------------------------------------------------------------
+*     Definition of global integer parameters
+*------------------------------------------------------------------------
+
+        iswtlim$=0
+
+*------------------------------------------------------------------------
+* switches for state variables. On (=1) or off (=0).
+*------------------------------------------------------------------------
+
+	ISWP1$=1
+	ISWP2$=1
+	ISWP3$=1
+	ISWP4$=1
+	ISWZ4$=1
+	ISWZ5$=1
+	ISWZ6$=1
+	ISWB1$=1
+	ISWH1$=1
+	ISWH2$=1
+	ISWY2$=1
+	ISWY3$=1
+	ISWY4$=1 
+	ISWA1$=0
+	
+
+*------------------------------------------------------------------------
+* switches to select between alternative submodules or formulations
+*------------------------------------------------------------------------
+
+	iswECOL$ = 1
+        iswFISH$ = 1
+        iswFISHdyn$ = 1
+        iswFISHdynnut$ = 0
+
+*  switch to turn the ecological routines on
+*   = 1 to turn the ecology on
+*   = 0 only the transport is calculated
+
+
+
+* flags for boxes with benthos
+* This array expresses the nature of the benthic/lower boundary 
+* interface allowing combinations of benthos and free boundary
+* in the same model
+* This replaces the switch iswBEN$. The values have the meaning:
+*   = 0 for lower boundary equals another box 
+*   = 1 for lower boundary in water column
+*   = 2 for UO/PML benthic model with NIOZ nutrient model (not ready yet)!!!!
+*   = 3 for UO/PML benthic model with Oldenburg (simple) nutrient model
+*   = 4 for simple benthic returns model
+
+        do i = 1, (n_comp-n_upper$)
+          iben$(i) = 0
+        enddo
+
+        do i = (n_comp-n_upper$+1), n_comp
+          iben$(i) = 4
+        enddo
+
+* array that specifies the number of the box below others 
+* (0 if there no is box below)
+
+        do i=1,n_comp
+          lower$(i) = i + n_upper$
+          if (iben$(i).gt.0) lower$(i) = 0
+        enddo
+*------------------------------------------------------------------------
+*     Definition of global real parameters
+*------------------------------------------------------------------------
+
+
+* Sedimentation parameters 
+	rR6m$ = 3.5
+c        rR6m$ = 2.0
+* sink rate detritus m/d
+	rP1m$ = 0            
+* sink rate diatoms m/d
+	rP2m$ = 0            
+* sink rate flagellates m/d
+	rP3m$ = 0            
+* sink rate pico-phytoplankton m/d
+	rP4m$ = 0            
+* sink rate inedible phytoplankton m/d
+
+* Fixed nutrient quotas 
+
+	qnZIc$ = 0.015       
+* Z4 
+	qpZIc$ = 0.00167     
+
+	qnYIc$ = 0.0119      
+* Y2 -- Y4
+	qpYIc$ = 0.000792
+
+	qnHIc$ = 0.0167      
+* H1 and H2
+	qpHIc$ = 0.00125
+
+* Nutrient parameters in phytoplankton 
+
+	xR1s$ = 0.1        
+* Silic. fraction in cytoplasm
+	xR1p$ = 1.2       
+* rel. nutrient content in cytoplasma vs structural comp.
+	xR1n$ = 1.0        
+* rel. nutrient content in cytoplasma vs structural comp.
+	xR7s$ = 0.0        
+* Silic. fraction in cytoplasm
+	xR7p$ = 0.6        
+* rel. nutrient content in cytoplasma vs structural comp.
+	xR7n$ = 1.0        
+* rel. nutrient content in cytoplasma vs structural comp.
+
+	pe_R1P1$ =  0.20 
+	pe_R1P2$ =  0.50
+	pe_R1P3$ =  0.50
+	pe_R1P4$ =  0.50
+	pe_R7P1$ =  0.005
+	pe_R7P2$ =  0.05 
+	pe_R7R6$ =  0.10 
+  
+* extras for new benthic routines
+
+	d_tot$ = 0.3  
+	qPW$   = 0.4   
+* fraction pore water in sediment
+
+* global benthic parameters
+
+	Etur$     = 0.000002   
+* m2/day 
+
+* psuedo zero for floating point arithmetic
+
+	Zero$ = 1.0E-6
+
+c--value to subtract before transport calculations
+
+        do i = 1, I_STATE
+         advcor(i)=1.
+        enddo
+         advcor(o3c)=1000.
+         advcor(talk)=1000.
+
+
+
+*-----------------------------------------------------
+
+
+
+* ITR 1-9     = not transported   (benthic variables)
+* ITR => 10   = horizontal and vertical transported (pelagic variables)
+* ITR 2,12,22 = C  state variables
+* ITR 3,13,23 = P  state variables
+* ITR 4,14,24 = N  state variables
+* ITR      25 = Si state variables
+* ITR      21 = other state variables
+
+
+C      default is 0... 
+
+        do i = 1, I_STATE
+          itr(i) = 0
+          ibou(i) = 0
+        end do
+
+c use average instead of Coarse model for open boundary 
+c R1,R6
+c        do i = 9,15
+c         ibou(i)=1
+c        enddo
+c Zoo and Bac
+c        do i = 29,38
+c         ibou(i)=1
+c        enddo
+ 
+* Pelagic Variables
+        itr(o2o) = 21
+	ITR(O3c) = 22
+        ITR(Talk) = 22
+        ITR(O4n) = 21
+
+	ITR(N1p) = 23
+	ITR(N3n) = 24
+	ITR(N4n) = 24
+	ITR(N5s) = 22
+
+	ITR(R6c) = 22
+	ITR(R6p) = 23
+	ITR(R6n) = 24
+	ITR(R6s) = 22
+	ITR(R1c) = 22
+	ITR(R1p) = 23
+	ITR(R1n) = 24
+	ITR(B1c) = 22
+	ITR(B1p) = 22
+	ITR(B1n) = 22
+	ITR(P1c) = 22
+	ITR(P1p) = 22
+	ITR(P1n) = 22
+	ITR(P1s) = 22
+	ITR(P2c) = 22
+	ITR(P2p) = 23
+	ITR(P2n) = 24
+	ITR(P3c) = 22
+	ITR(P3p) = 23
+	ITR(P3n) = 24
+	ITR(P4c) = 22
+	ITR(P4p) = 23
+	ITR(P4n) = 24
+	ITR(Z4c) = 22
+	ITR(Z5c) = 22
+	ITR(Z5p) = 23
+	ITR(Z5n) = 24
+	ITR(Z6c) = 22	
+	ITR(Z6p) = 23
+	ITR(Z6n) = 24
+
+* Benthic variables
+	ITR(G2o) = 1 
+	ITR(G3c) = 1
+
+	ITR(K1p)  =  3
+	ITR(K3n)  =  4
+	ITR(K4n)  =  4
+	ITR(K5s)  =  5
+	ITR(K11p) =  3
+	ITR(K13n) =  4
+	ITR(K14n) =  4
+	ITR(K15s) =  5
+	ITR(K21p) =  3
+	ITR(K23n) =  4
+	ITR(K24n) =  4
+	ITR(K25s) =  5
+	ITR(K6e)  =  7
+	ITR(K26e) =  7
+
+        ITR(Q1c)  =  2
+        ITR(Q1n)  =  4
+        ITR(q1p)  =  3
+        itr(q6c)  =  2
+        itr(q6n)  =  4
+        itr(q6p)  =  3
+	itr(q6s)  =  5
+        itr(q7c)  =  2
+        itr(q7n)  =  4
+        itr(q7p)  =  3
+        itr(q17c)  =  2
+        itr(q17n)  =  4
+        itr(q17p)  =  3
+ 
+
+* Optimal Light
+	ITR(PIi) = 1
+
+        itr(h1c) = 2
+        itr(h2c) = 2
+        itr(y2c) = 2
+        itr(y3c) = 2
+        itr(y4c) = 2

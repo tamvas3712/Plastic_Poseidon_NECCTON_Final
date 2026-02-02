@@ -1,0 +1,45 @@
+!************************************************************************
+! VALUES READ FROM bacteria.dat
+!************************************************************************
+! ************************************************************************
+! **  bacteria.dat                                                      **
+! **  data file for pelagic bacteria model                              **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! #def-int-par
+! iswblim$ = 2          * switch to select nutrient limitation type
+! #def-par
+! *************** bacterial parameters ***********************************
+! sumb1$   =  8.38      * max. uptake b1 as fraction of biomass at 10 c
+! chdb1o$  =  0.3125    * mioxm constant
+! pur8_b1$ =  0.01      * fraction of r8-pool available for b1
+! pur4_b1$ =  0.01      * fraction of r4-pool available for b1
+! pub1$    =  0.6       * bacterial efficiency
+! pub1o$   =  0.2       * bacterial efficiency at low oxygen concs
+! q10b1$   =  2.95      * q10 for metabolic processes
+! srsb1$   =  0.02      * rest respiration at 10 deg.c
+! sdb1$    =  0.05      * mortality
+! qnb1c$   =  0.02      * max cell-quotum n in b1
+! qpb1c$   =  0.0015    * max cell-quotum p in b1
+! chb1p$   =  0.05      * michaelis constant for p uptake
+! chb1n$   =  0.5       * michaelis constant for n uptake
+! redfield$ =  6.625     * c:n ratio (redfield)
+! sr1n4$   = 0.05       * dissolution of r1 to inorganic nutrients (day-1)
+! sr1n1$   = 0.05       * dissolution of r1 to inorganic nutrients (day-1)
+! ************* nitrification parameters *********************************
+! sn4n3$   =  0.05      * relative nitrification rate
+! cess$    = 2000.0     * conc at which relative rate of nitri is 0.01
+    COMMON/bacteria/iswblim$,sumb1$,chdb1o$,pur6_b1$,pub1$, &
+    pub1o$,q10b1$,srsb1$,sdb1$,qnb1c$,qpb1c$,chb1p$,chb1n$,redfield$, &
+    sr1n4$,sr1n1$,sn4n3$,cess$
+    REAL :: sumb1$,chdb1o$,pur6_b1$,pub1$,pub1o$,q10b1$,srsb1$, &
+    sdb1$,qnb1c$,qpb1c$,chb1p$,chb1n$,redfield$,sr1n4$,sr1n1$,sn4n3$, &
+    cess$
+    INTEGER :: iswblim$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

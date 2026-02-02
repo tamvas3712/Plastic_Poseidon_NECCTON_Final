@@ -1,0 +1,36 @@
+
+! Record definitions for the benthic biological submodules.
+
+!       INCLUDE '../ndz/struc.def'
+
+! Net fluxes to q6 from benthic biology
+
+!       RECORD /cnps/ fY1Q6, fY2Q6, fY3Q6, fY4Q6, fY5Q6, fH1Q6, fH2Q6
+!       RECORD /cnps/ fH1Q7, fH2Q7,fQ17Q7,
+!     >                      gQ6H2, gQ7H2
+
+
+!       RECORD /cnps/ f_Q7, f_Q6, f_Q1
+
+
+!       RECORD /npso/ jMN, fATKG, fBTKG,fATKH
+
+
+    COMMON/benrec/fY1Q6(4),fY2Q6(4),fY3Q6(4), &
+    fY4Q6(4), fY5Q6(4), &
+    fH1Q6(4), fH2Q6(4), f_Q6(4), &
+    f_Q1(4),fQ17Q7(4) , &
+    jMN(7), fATKG(7), fBTKG(7), &
+    fH1Q7(4), fH2Q7(4), f_Q7(4),fATKH(7) , &
+    gQ6H2(4), gQ7H2(4)
+
+
+    REAL :: fY1Q6,fY2Q6,fY3Q6, &
+    fY4Q6, fY5Q6, &
+    fH1Q6, fH2Q6, f_Q6, &
+    f_Q1,fQ17Q7 , &
+    jMN, fATKG, fBTKG, &
+    fH1Q7, fH2Q7, f_Q7,fATKH , &
+    gQ6H2, gQ7H2
+
+

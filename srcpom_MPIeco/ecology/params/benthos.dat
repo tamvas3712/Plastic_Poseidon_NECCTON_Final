@@ -1,0 +1,278 @@
+!***********************************************************************
+!*  benthos.dat                                                       **
+!*  data file for benthic sub-model                                   **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+
+! DEF-PAR
+
+!..Phytobenthos.........................................................
+
+    pEIR_ACT$ = 0.50
+    clAIi$    = 2.0
+    ruAIi$    = 0.25
+
+    Blimnut$  = 0
+    qpRAIc$   = 0.7862E-3
+! Redfield
+    qnRAIc$   = 0.0126
+! Redfield
+
+    epsA1$    = 0.0
+    epsA2$    = 0.0
+    epsA3$    = 0.0
+    epsQI$    = 0.0
+
+!..benthic diatoms......................................................
+
+    q10A1$    = 2.0
+    sumA1$    = 2.0
+    sdoA1$    = 0.05
+    pu_eaA1$  = 0.05
+    srsA1$    = 0.10
+    pu_raA1$  = 0.10
+    qurA1p$   = 0.0025
+    xqpA1$    = 2.0
+    quA1n3$   = 0.0025
+    quA1n4$   = 0.0025
+    xqnA1$    = 2.0
+    qsA1c$    = 0.03
+    qplA1c$   = 0.4288E-3
+! 0.5454 * Redfield	(based on 1.2 struc vs cell)
+    xqcA1p$   = 1.0
+! multiplication factor for critical P:C ratio
+    qnlA1c$   = 0.00687
+! 0.5454 * Redfield	(based on 1.2 struc vs cell)
+    xqcA1n$   = 1.0
+! multiplication factor for critical P:C ratio
+    chA1s$    = 0.3
+! half-value of SIO4-limitation (mmol/m3)
+
+!..Aerobic Bacteria.....................................................
+
+    q10H1$    = 2.0
+! Q10 for aerobic Bacteria
+    suQ6fH1$  = 0.0002
+! 1/day, good Detr. decomp.
+    suQ6sH1$  = 0.00002
+! 1/day, bad Detr. decomposition
+    suQ7H1$   = 0.000002
+! 1/day, ugly Detr. decomposition
+    suQ1H1$   = 0.0005
+! 1/day, DOC decomposition
+    purH1$    = 0.3
+! fraction respired
+    srH1$     = 0.02
+! 1/day, rest respiration
+    ddH1$     = 0.001
+! m, half Mortality layer
+    sdH1$     = 0.05
+! 1/day, max. mortality
+    hM4H1$    = 0.0
+! Michaelis constant for NH4 uptake
+    hM1H1$    = 0.0
+! Michaelis constant for PO4 uptake
+    puincH1$  = 2.0
+! 1, preference of nutrient content
+    pdH1Q1$   = 0.1
+! fraction to Q1 (mortality)
+    pue6H1Q1$ = 0.1
+! fraction to Q1 (Q6 uptake)
+    pue7H1Q1$ = 0.1
+! fraction to Q1 (Q7 uptake)
+
+!..Anaerobic Bacteria...................................................
+
+    q10H2$    = 2.
+! Q10 for aerobic Bacteria
+    suQ6fH2$  = 0.0002
+! 1/day, good Detr. decomp.
+    suQ6sH2$  = 0.00002
+! 1/day, bad Detr. decomposition
+    suQ7H2$   = 0.000002
+! 1/day, ugly Detr. decomposition
+    purH2$    = 0.3
+! fraction respired
+    srH2$     = 0.02
+! 1/day, rest respiration
+    ddH2$     = 0.01
+! m, half Mortality layer
+    sdH2$     = 0.05
+!  1/day, max. mortality
+    hM4H2$    = 0.0
+! Michaelis constant for NH4 uptake
+    hM1H2$    = 0.0
+! Michaelis constant for PO4 uptake
+    huincH2$  = 2.0
+! 1, preference of nutrient content
+    puincH2$  = 2.0
+
+!..Deposit Feeders......................................................
+
+    q10Y2$    = 2.0
+! Q10 for DepositF
+    suY2$     = 0.11
+! 1/day, uptake rate
+    huY2$     = 3000.0
+! mgC/m2, Half saturation, uptake
+    luY2$     =  250.0
+! mgC/m2, Lower threshold, uptake
+    pueY2$    = 0.35
+! excreted fraction of uptake
+    purY2$    = 0.35
+! respired fraction of assimil.
+    pudilY2$  = 0.8
+! nutrient dilution factor in the fecal pellets
+    srY2$     = 0.0027
+! 1/day, rest respiration
+    sdY2$     = 0.001
+! 1/day, extra mortality
+    dQ6Y2$    = 0.3
+! m, layer available
+    pueQ6Y2$  = 0.8
+! excreted fraction of uptake
+    rlO2Y2$   = 0.0
+! O2 at which survival becomes impossible
+    hO2Y2$    = 0.0
+! O2 at which half limitation occurs
+    sdmO2Y2$ = 1.0
+! maximum rate of mortality due to oxygen stress
+    sdcY2$ = 0.022
+! rate of cold induced mortality at 0 C
+    xdcY2$ = -0.7
+! coefficient (slope) of cold mortality response
+    xclY2$ = 2500.0
+    xcsY2$ = 3000.0
+    xchY2$ = 5000.0
+
+!..Suspension Feeders...................................................
+
+    q10Y3$    = 2.0
+! Q10 for SuspensionF
+    dwatY3$   = 0.2
+! m, food layer in the water
+    suY3$     = 0.09
+! 1/day, uptake rate
+    huY3$     =  550.0
+! mgC/m2, Half saturation, uptake
+    luY3$     =   10.0
+! mgC/m2, Lower threshold, uptake
+    pueY3$    = 0.35
+! excreted fraction of uptake
+    purY3$    = 0.4
+! respired fraction of assimil.
+    pudilY3$  = 0.8
+! nutrient dilution factor in the fecal pellets
+    srY3$     = 0.0027
+! 1/day, rest respiration
+    sdY3$     = 0.001
+! 1/day, extra mortality
+    dQ6Y3$    = 0.001
+! m, layer available
+    pueQ6Y3$  = 0.85
+! excreted fraction of uptake
+    rlO2Y3$   = 0.0
+! O2 at which half limitation occurs
+    xcly3$ = 2500.0
+! Interference to uptake due to shading
+    xcsy3$ = 3000.0
+    xchy3$ = 6000.0
+    sdmO2Y3$ = 1.0
+! maximum rate of mortality due to oxygen stress
+    sdcY3$ = 0.022
+! rate of cold induced mortality at 0 C
+    xdcY3$ = -0.7
+! coefficient (slope) of cold mortality response
+
+!..Meiobenthos..........................................................
+
+    q10Y4$    = 2.0
+! Q10 for Meiobenthos
+    suY4$     = 0.40
+! 1/day, uptake rate
+    huY4$     = 1000.0
+! mgC/m2, Half saturation, uptake
+    luY4$     =   50.0
+! mgC/m2, Lower threshold, uptake
+    pueY4$    = 0.25
+! excreted fraction of uptake
+    purY4$    = 0.45
+! respired fraction of assimil.
+    pudilY4$  = 0.8
+! nutrient dilution factor in the fecal pellets
+    srY4$     = 0.01
+! 1/day, rest respiration
+    sdY4$     = 0.01
+! 1/day, extra mortality
+    dQ6Y4$    = 0.03
+! m, layer available for meiob.
+    pueQ6Y4$  = 0.4
+! excreted fraction of uptake
+    rlO2Y4$   = 0.0
+! O2 at which survival becomes impossible
+    hO2Y4$    = 0.0
+! O2 at which half limitation occurs
+    sdmO2Y4$ = 1.0
+! maximum rate of mortality due to oxygen stress
+    sdcY4$ = 0.02
+! rate of cold induced mortality at 0 C
+    xdcY4$ = -0.7
+! coefficient (slope) of cold mortality response
+
+!..Bioturbation and Bioirrigation.......................................
+
+    htur$     = 116.
+! mgC.m-2.d-1
+    pturY2$   = 1.0
+! relative Y2 contrib. to bio turb.
+    q10tur$   = 2.0
+! Temperature effect on turbation
+    dtur$     = 0.02
+! m
+    mtur$     = 10.0
+! max turbation enhancement
+    hirr$     = 101.
+! mgC.m-2.d-1
+    pirrY2$   = 1.0
+! relative Y2 contribution to B.irr.
+    pirrY4$   = 0.2
+! relative Y4 to contribution B.irr.
+    mirr$     = 10.0
+! max diffusion enhancement
+    irr_min$  = 2.0
+! minimum bio irrigation enhancement
+
+!..Food preference factors..............................................
+
+    puH1Y2$ = 0.0
+    puH2Y2$ = 0.0
+    puY4Y2$ = 0.5
+    puQ6Y2$ = 0.1
+    puA1Y2$ = 1.0
+
+    puP1Y3$ = 1.0
+    puP2Y3$ = 1.0
+    puP3Y3$ = 1.0
+    puR6Y3$ = 1.0
+    puQ6Y3$ = 0.1
+    puH1Y3$ = 0.0
+    puA1Y3$ = 1.0
+
+    puH1Y4$ = 0.5
+    puH2Y4$ = 0.5
+    puY4Y4$ = 1.0
+    puQ6Y4$ = 0.3
+    puA1Y4$ = 1.0
+
+!..parameters for the benthic returns model.............................
+
+    reminQ1$=0.100
+    reminQ6$=0.050
+    pQIN3$=0.10
+
+! All Y should have  the same value for activity respiration !!!

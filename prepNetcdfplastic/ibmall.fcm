@@ -1,0 +1,37 @@
+!! @file ibmall.fcm
+!! @brief IBM (Individual-Based Model) parameter definitions for regular plastic simulation
+!! 
+!! @details This include file defines the core parameters for the Lagrangian particle
+!! tracking system in the regular plastic pollution simulation (without fragmentation).
+!! It sets up:
+!! - Species definitions (microplastics, macroplastics)
+!! - Variant classifications for different size classes
+!! - Maximum particle limits
+!! - Common block definitions for particle properties
+!!
+!! Species classification:
+!! - nspecies=2: 1=microplastics, 2=macroplastics
+!! - nvariants1=6: Microplastic size classes (nano to large micro)
+!! - nvariants2=5: Macroplastic size classes (5mm-2cm, 2cm-20cm, >20cm bottles/bags/foam)
+!!
+!! Particle limits:
+!! - nmax=1000000: Maximum number of Super Individuals (SIs)
+!!
+!! @note This file includes plasticparams.dat for physical parameters
+!! @see ibmallFrag.fcm for fragmentation-enabled version
+    integer :: nspecies                           !micro, macro
+    integer :: nvariantsmax,nvariants1,nvariants2             !nano/micro & macro 5mm-2cm, 2cm-20cm, >20cm (bottle, bag, foam)
+
+    parameter  (nspecies=2)
+    integer :: nvariants(nspecies)                    !number of variant classes
+    data nvariants/6,5/
+    parameter (nvariantsmax=6,nvariants1=6,nvariants2=5)
+
+    integer :: nmax
+    parameter  (nmax=1000000)                     !maximum number of Super Individual
+
+    include 'ibm.dat'
+    include 'ibmvar.fcm'
+    include 'plasticparams.dat'
+
+    include 'diagn.h'

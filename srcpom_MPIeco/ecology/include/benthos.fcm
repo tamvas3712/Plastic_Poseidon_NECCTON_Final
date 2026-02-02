@@ -1,0 +1,200 @@
+!************************************************************************
+! VALUES READ FROM benthos.dat
+!************************************************************************
+! ************************************************************************
+! **  benthos.dat                                                       **
+! **  data file for benthic sub-model                                   **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! #def-par
+! *..phytobenthos.........................................................
+! peir_act$ = 0.50
+! claii$    = 2.0
+! ruaii$    = 0.25
+! blimnut$  = 0
+! qpraic$   = 0.7862e-3  * redfield
+! qnraic$   = 0.0126     * redfield
+! epsa1$    = 0.0
+! epsqi$    = 0.0
+! *..benthic diatoms......................................................
+! q10a1$    = 2.0
+! suma1$    = 2.0
+! sdoa1$    = 0.05
+! pu_eaa1$  = 0.05
+! srsa1$    = 0.10
+! pu_raa1$  = 0.10
+! qura1p$   = 0.0025
+! xqpa1$    = 2.0
+! qua1n3$   = 0.0025
+! qua1n4$   = 0.0025
+! xqna1$    = 2.0
+! qsa1c$    = 0.03
+! qpla1c$   = 0.4288e-3  * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqca1p$   = 1.0        * multiplication factor for critical p:c ratio
+! qnla1c$   = 0.00687    * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqca1n$   = 1.0        * multiplication factor for critical p:c ratio
+! cha1s$    = 0.3        * half-value of sio4-limitation (mmol/m3)
+! *..aerobic bacteria.....................................................
+! q10h1$    = 2.0        * q10 for aerobic bacteria
+! suq6fh1$  = 0.0002     * 1/day, good detr. decomp.
+! suq6sh1$  = 0.00002    * 1/day, bad detr. decomposition
+! suq7h1$   = 0.000002   * 1/day, ugly detr. decomposition
+! suq1h1$   = 0.0005     * 1/day, doc decomposition
+! purh1$    = 0.3        * fraction respired
+! srh1$     = 0.02       * 1/day, rest respiration
+! ddh1$     = 0.001      * m, half mortality layer
+! sdh1$     = 0.05       * 1/day, max. mortality
+! hm4h1$    = 0.0        * michaelis constant for nh4 uptake
+! hm1h1$    = 0.0        * michaelis constant for po4 uptake
+! puinch1$  = 2.0        * 1, preference of nutrient content
+! pdh1q1$   = 0.1        * fraction to q1 (mortality)
+! pue6h1q1$ = 0.1        * fraction to q1 (q6 uptake)
+! pue7h1q1$ = 0.1        * fraction to q1 (q7 uptake)
+! *..anaerobic bacteria...................................................
+! q10h2$    = 2.         * q10 for aerobic bacteria
+! suq6fh2$  = 0.0002     * 1/day, good detr. decomp.
+! suq6sh2$  = 0.00002    * 1/day, bad detr. decomposition
+! suq7h2$   = 0.000002   * 1/day, ugly detr. decomposition
+! purh2$    = 0.3        * fraction respired
+! srh2$     = 0.02       * 1/day, rest respiration
+! ddh2$     = 0.01       * m, half mortality layer
+! sdh2$     = 0.05       * 1/day, max. mortality
+! hm4h2$    = 0.0        * michaelis constant for nh4 uptake
+! hm1h2$    = 0.0        * michaelis constant for po4 uptake
+! huinch2$  = 2.0        * 1, preference of nutrient content
+! puinch2$  = 2.0
+! *..deposit feeders......................................................
+! q10y2$    = 2.0        * q10 for depositf
+! suy2$     = 0.11       * 1/day, uptake rate
+! huy2$     = 3000.0     * mgc/m2, half saturation, uptake
+! luy2$     =  250.0     * mgc/m2, lower threshold, uptake
+! puey2$    = 0.35       * excreted fraction of uptake
+! pury2$    = 0.35       * respired fraction of assimil.
+! pudily2$  = 0.8        * nutrient dilution factor in the fecal pellets
+! sry2$     = 0.0027     * 1/day, rest respiration
+! sdy2$     = 0.001      * 1/day, extra mortality
+! dq6y2$    = 0.3        * m, layer available
+! pueq6y2$  = 0.8        * excreted fraction of uptake
+! rlo2y2$   = 0.0        * o2 at which survival becomes impossible
+! ho2y2$    = 0.0        * o2 at which half limitation occurs
+! sdmo2y2$ = 1.0         * maximum rate of mortality due to oxygen stress
+! sdcy2$ = 0.022         * rate of cold induced mortality at 0 c
+! xdcy2$ = -0.7          * coefficient (slope) of cold mortality response
+! xcly2$ = 2500.0
+! xcsy2$ = 3000.0
+! xchy2$ = 5000.0
+! *..suspension feeders...................................................
+! q10y3$    = 2.0        * q10 for suspensionf
+! dwaty3$   = 1.0        * m, food layer in the water
+! suy3$     = 0.09       * 1/day, uptake rate
+! huy3$     =  300.0     * mgc/m2, half saturation, uptake
+! luy3$     =   10.0     * mgc/m2, lower threshold, uptake
+! puey3$    = 0.35       * excreted fraction of uptake
+! pury3$    = 0.4        * respired fraction of assimil.
+! pudily3$  = 0.8        * nutrient dilution factor in the fecal pellets
+! sry3$     = 0.0027     * 1/day, rest respiration
+! sdy3$     = 0.001      * 1/day, extra mortality
+! dq6y3$    = 0.0025     * m, layer available
+! pueq6y3$  = 0.85       * excreted fraction of uptake
+! rlo2y3$   = 0.0        * o2 at which survival becomes impossible
+! ho2y3$    = 0.0        * o2 at which half limitation occurs
+! xcly3$ = 2500.0        * interference to uptake due to shading
+! xcsy3$ = 3000.0
+! xchy3$ = 5000.0
+! sdmo2y3$ = 1.0         * maximum rate of mortality due to oxygen stress
+! sdcy3$ = 0.022         * rate of cold induced mortality at 0 c
+! xdcy3$ = -0.7          * coefficient (slope) of cold mortality response
+! *..meiobenthos..........................................................
+! q10y4$    = 2.0        * q10 for meiobenthos
+! suy4$     = 0.40       * 1/day, uptake rate
+! huy4$     = 1000.0     * mgc/m2, half saturation, uptake
+! luy4$     =   50.0     * mgc/m2, lower threshold, uptake
+! puey4$    = 0.25       * excreted fraction of uptake
+! pury4$    = 0.45       * respired fraction of assimil.
+! pudily4$  = 0.8        * nutrient dilution factor in the fecal pellets
+! sry4$     = 0.01       * 1/day, rest respiration
+! sdy4$     = 0.01       * 1/day, extra mortality
+! dq6y4$    = 0.03       * m, layer available for meiob.
+! pueq6y4$  = 0.4        * excreted fraction of uptake
+! rlo2y4$   = 0.0        * o2 at which survival becomes impossible
+! ho2y4$    = 0.0        * o2 at which half limitation occurs
+! sdmo2y4$ = 1.0         * maximum rate of mortality due to oxygen stress
+! sdcy4$ = 0.02          * rate of cold induced mortality at 0 c
+! xdcy4$ = -0.7          * coefficient (slope) of cold mortality response
+! *..bioturbation and bioirrigation.......................................
+! htur$     = 116.       * mgc.m-2.d-1
+! ptury2$   = 1.0        * relative y2 contrib. to bio turb.
+! q10tur$   = 2.0        * temperature effect on turbation
+! dtur$     = 0.02       * m
+! mtur$     = 10.0       * max turbation enhancement
+! hirr$     = 101.       * mgc.m-2.d-1
+! pirry2$   = 1.0        * relative y2 contribution to b.irr.
+! pirry4$   = 0.2        * relative y4 to contribution b.irr.
+! mirr$     = 10.0       * max diffusion enhancement
+! irr_min$  = 2.0        * minimum bio irrigation enhancement
+! *..food preference factors..............................................
+! puh1y2$ = 1.0
+! puh2y2$ = 1.0
+! puy4y2$ = 1.0
+! puq6y2$ = 0.1
+! pua1y2$ = 1.0
+! pup1y3$ = 1.0
+! pup2y3$ = 1.0
+! pup3y3$ = 1.0
+! pur6y3$ = 1.0
+! puq6y3$ = 0.1
+! puh1y3$ = 1.0
+! pua1y3$ = 1.0
+! puh1y4$ = 1.0
+! puh2y4$ = 1.0
+! puy4y4$ = 1.0
+! puq6y4$ = 0.3
+! pua1y4$ = 1.0
+! *..parameters for the benthic returns model.............................
+! reminq1$=0.100
+! reminq6$=0.050
+! pqin3$=0.10
+! * all y should have  the same value for activity respiration !!!
+    COMMON/benthos/peir_act$,claii$,ruaii$,blimnut$,qpraic$,qnraic$, &
+    epsa1$,epsa2$,epsa3$,epsqi$,q10a1$,suma1$,sdoa1$,pu_eaa1$,srsa1$, &
+    pu_raa1$,qura1p$,xqpa1$,qua1n3$,qua1n4$,xqna1$,qsa1c$,qpla1c$, &
+    xqca1p$,qnla1c$,xqca1n$,cha1s$,qpla2c$,xqca2p$,qnla2c$,xqca2n$, &
+    qpla3c$,xqca3p$,qnla3c$,xqca3n$,q10h1$,suq6fh1$,suq6sh1$,suq7h1$, &
+    suq1h1$,purh1$,srh1$,ddh1$,sdh1$,hm4h1$,hm1h1$,puinch1$,pdh1q1$, &
+    pue6h1q1$,pue7h1q1$,q10h2$,suq6fh2$,suq6sh2$,suq7h2$,purh2$,srh2$, &
+    ddh2$,sdh2$,hm4h2$,hm1h2$,huinch2$,puinch2$,q10y2$,suy2$,huy2$, &
+    luy2$,puey2$,pury2$,pudily2$,sry2$,sdy2$,dq6y2$,pueq6y2$,rlo2y2$, &
+    ho2y2$,sdmo2y2$,sdcy2$,xdcy2$,xcly2$,xcsy2$,xchy2$,q10y3$,dwaty3$, &
+    suy3$,huy3$,luy3$,puey3$,pury3$,pudily3$,sry3$,sdy3$,dq6y3$, &
+    pueq6y3$,rlo2y3$,ho2y3$,xcly3$,xcsy3$,xchy3$,sdmo2y3$,sdcy3$, &
+    xdcy3$,q10y4$,suy4$,huy4$,luy4$,puey4$,pury4$,pudily4$,sry4$, &
+    sdy4$,dq6y4$,pueq6y4$,rlo2y4$,ho2y4$,sdmo2y4$,sdcy4$,xdcy4$,htur$, &
+    ptury2$,q10tur$,dtur$,mtur$,hirr$,pirry2$,pirry4$,mirr$,irr_min$, &
+    puh1y2$,puh2y2$,puy4y2$,puq6y2$,pua1y2$,pup1y3$,pup2y3$, &
+    pup3y3$,pur6y3$,puq6y3$,puh1y3$,pua1y3$,puh1y4$, &
+    puh2y4$,puy4y4$,puq6y4$,pua1y4$,reminq1$,reminq6$,pqin3$
+    REAL :: peir_act$,claii$,ruaii$,blimnut$,qpraic$,qnraic$,epsa1$, &
+    epsa2$,epsa3$,epsqi$,q10a1$,suma1$,sdoa1$,pu_eaa1$,srsa1$, &
+    pu_raa1$,qura1p$,xqpa1$,qua1n3$,qua1n4$,xqna1$,qsa1c$,qpla1c$, &
+    xqca1p$,qnla1c$,xqca1n$,cha1s$,qpla2c$,xqca2p$,qnla2c$,xqca2n$, &
+    qpla3c$,xqca3p$,qnla3c$,xqca3n$,q10h1$,suq6fh1$,suq6sh1$,suq7h1$, &
+    suq1h1$,purh1$,srh1$,ddh1$,sdh1$,hm4h1$,hm1h1$,puinch1$,pdh1q1$, &
+    pue6h1q1$,pue7h1q1$,q10h2$,suq6fh2$,suq6sh2$,suq7h2$,purh2$,srh2$, &
+    ddh2$,sdh2$,hm4h2$,hm1h2$,huinch2$,puinch2$,q10y2$,suy2$,huy2$, &
+    luy2$,puey2$,pury2$,pudily2$,sry2$,sdy2$,dq6y2$,pueq6y2$,rlo2y2$, &
+    ho2y2$,sdmo2y2$,sdcy2$,xdcy2$,xcly2$,xcsy2$,xchy2$,q10y3$,dwaty3$, &
+    suy3$,huy3$,luy3$,puey3$,pury3$,pudily3$,sry3$,sdy3$,dq6y3$, &
+    pueq6y3$,rlo2y3$,ho2y3$,xcly3$,xcsy3$,xchy3$,sdmo2y3$,sdcy3$, &
+    xdcy3$,q10y4$,suy4$,huy4$,luy4$,puey4$,pury4$,pudily4$,sry4$, &
+    sdy4$,dq6y4$,pueq6y4$,rlo2y4$,ho2y4$,sdmo2y4$,sdcy4$,xdcy4$,htur$, &
+    ptury2$,q10tur$,dtur$,mtur$,hirr$,pirry2$,pirry4$,mirr$,irr_min$, &
+    puh1y2$,puh2y2$,puy4y2$,puq6y2$,pua1y2$,pup1y3$,pup2y3$, &
+    pup3y3$,pur6y3$,puq6y3$,puh1y3$,pua1y3$,puh1y4$, &
+    puh2y4$,puy4y4$,puq6y4$,pua1y4$,reminq1$,reminq6$,pqin3$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

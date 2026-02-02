@@ -1,0 +1,66 @@
+#
+SRC	=	\
+		advtl_linCor1.F90\
+		iecology.F90\
+		mappings2.F90\
+		mappings.F90\
+		pom2ersem.F90\
+		proft2.F90\
+		transport.F90\
+		adv_inputs.F90\
+		eco_subs.F90\
+		ben_algae.F90\
+		ben_bac.F90\
+		ben_gen.F90\
+		ben_phys.F90\
+		ben_zoo.F90\
+		bennut.F90\
+		benthos.F90\
+		budget.F90\
+		calc_forcing.F90\
+		ecology.F90\
+		general.F90\
+		generic_trsp.F90\
+		integration.F90\
+		mesozoo.F90\
+		microbial.F90\
+		microzoo.F90\
+		gas_dynamicsOFF.F90\
+		pel.F90\
+		pprod.F90\
+		reset_fluxes_to_zero.F90\
+		set_initial_conditions.F90\
+
+CPP             =ifort -preprocess-only  #cat $< | ifort -P #cpp -P ##or gfortran
+RM              = rm -f
+FC =ifort #mpiifort   #or gfortran
+
+#CPPFLAGS =   -Dsshassim  -Dpresent -DERSEM -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run
+CPPFLAGS =   -nowarn -Dfree -Dpresent -DERSEM -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run
+#CPPFLAGS =  -Dfree -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run
+#CPPFLAGS =  -Dprepare_states -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run
+
+OPTFLAGS = -O3 -fp-model=precise -nowarn
+LANGFLAGS = -save -zero -mcmodel=medium
+FFLAGS =  $(OPTFLAGS) $(LANGFLAGS) $(INCLUDES)
+INCLUDES = -I../ -I../area/med10 -I./params -I./include 
+
+
+APP     = libecology.a
+
+FOBJS = $(SRC:.F90=.f90)
+OBJS = $(SRC:.F90=.o)
+
+%.f90: %.F90
+	$(CPP) $(CPPFLAGS) -o $@ $<
+%.o: %.f90
+	$(FC) $(FFLAGS) -c -o $@ $<
+
+main: $(FOBJS) $(OBJS)
+	xiar -r -s $(APP) $(OBJS)
+
+
+# Cleaning options.
+clean:
+	$(RM) $(APP) $(OBJS) $(FOBJS) *.mod *.il *.o *__genmod.f90
+

@@ -1,0 +1,84 @@
+!************************************************************************
+! VALUES READ FROM ndznut_nioz.dat
+!************************************************************************
+! ************************************************************************
+! **                                                                    **
+! ** version 11   may 1996                                              **
+! **                                                                    **
+! ************************************************************************
+! **  file:  ndznut_nioz.dat                                            **
+! **                          parameters for benthic nutrient dynamics  **
+! ************************************************************************
+! #def-par
+! * rate parameters
+! sm4_m3n$=3.0    ** first order constant for rate of nitrification (/day):
+! sq6s_m5s$=.060  ** first order constant for rate of dissolution of silicate.
+!                 **                                                 (/day)
+! * adorption parameters:
+! pm1$=25.        ** proportion of m1p adsorped to m1p dissolved (-)
+! pm11$=2.        ** proportion of m11p adsorped to m11p dissolved (-)
+! pm4$=3.         ** proportion of m4n adsorped to m4n dissolved (-)
+! pm5$=0.         ** proportion of m5s adsorped to m5s dissolved (-)
+! pm6$=0.         ** proportion of m6e adsorped to m6e dissolved (-)
+! * temperature dpendence:
+! q10mi$=1.419    ** q10 of temp. dependence of diffusion processes.
+! q10m4$=2.       ** temperature dependence of nitrification.
+! q10m3$=2.       ** temperature dependence of denitrification.
+! q10m5$=2.       ** temperature dependence of dissolution
+! * q-parameters:
+! qom3n$=1.25     ** mmol o2/mmol no3 used for denitrification
+! qom4n$=2        ** mmol o2/mmol nh4 used for nitrification
+! qem6o$=.5       ** quotum between sulphide equivalents and mmol oxygen.
+! * diffusion constants: calculated to 10 c* original values:
+! xdiffg2$=2.66e-4        *=4.5e-4     ** oxygen
+! xdiffm1$=38.3e-6        *=64.8e-6    ** phosphate
+! xdiffm3$=97.e-6         *=164.e-6    ** nitrate
+! xdiffm4$=102.2e-6       *=173.e-6    ** ammonium
+! xdiffm5$=20.7e-6        *=35.e-6     ** dissolved silicate.
+! xdiffm6$=35.5e-6        *=60.e-6
+! * ( from: yan-hui li and sandra gregory)
+! cld12m$=.01     ** minimal distance between d1m and d2m
+! clm3n_d2m$=.5   ** minimum conc.of no3 at which anaerobc layer starts
+! chm5s$=1000.    ** physical/chemical constant (mmmol si /m3) at 10 c
+! cvm5s$=400.     ** amplitude of chm5s$ driven by temperatue (q10m5=2)
+! * parameters to calculate the factor to correct  the molecular diffusion
+! * constant for the actual porosity.(from berner)
+! poro_m$=.7
+! poro_h$=.876
+! poro_pl$=2.
+! poro_ph$=3.
+! #def-int-par
+! xdampingd1m$=2       ** parameter to damp the changes in d1m
+! swwrite$(10):10*0    ** flag for writng coefficients which describes gradients c
+!                      ** by routines in solved_coupled.for
+! * new parameters......
+! #def-par
+! sm6m7e$=6.0     * spec. rate of reoxidation of red.equiv.
+! smki$=0.5
+! plm1m11p$=0.2   * minimal proportion between m1 and m11p
+! cm3_g4o$= 100   * rate of mineralization at which sm3_g4n$=1.0
+! cxirri_m$=0.20  * bioirrigation depth
+! sm3m6$=0.1      * max. chemical reaction rate between no3 and sulphide
+! cm3_m6e$=2000.  * affinity conc.
+! clm1p$=5.       * conc. of phosphate under which adsorption is dependent
+!                 * on concentration
+! chm6e$=600.0    * conc. red.equiv above which anaerobic conditions exists.
+! clm6e$= 10.0    * concentration under which reoxidation (m6->m7) is limited
+! clm4n$=  8.0    * concentration under which nitrification is limited
+! clq6s$= 12.0    * amount under which dissolution is limited
+    COMMON/ndznut_nioz/sm4_m3n$,sq6s_m5s$,pm1$,pm11$,pm4$,pm5$,pm6$, &
+    q10mi$,q10m4$,q10m3$,q10m5$,qom3n$,qom4n$,qem6o$,xdiffg2$, &
+    xdiffm1$,xdiffm3$,xdiffm4$,xdiffm5$,xdiffm6$,cld12m$,clm3n_d2m$, &
+    chm5s$,cvm5s$,poro_m$,poro_h$,poro_pl$,poro_ph$,xdampingd1m$, &
+    swwrite$(10),sm6m7e$,smki$,plm1m11p$,cm3_g4o$,cxirri_m$,sm3m6$, &
+    cm3_m6e$,clm1p$,chm6e$,clm6e$,clm4n$,clq6s$
+    REAL :: sm4_m3n$,sq6s_m5s$,pm1$,pm11$,pm4$,pm5$,pm6$,q10mi$,q10m4$, &
+    q10m3$,q10m5$,qom3n$,qom4n$,qem6o$,xdiffg2$,xdiffm1$,xdiffm3$, &
+    xdiffm4$,xdiffm5$,xdiffm6$,cld12m$,clm3n_d2m$,chm5s$,cvm5s$, &
+    poro_m$,poro_h$,poro_pl$,poro_ph$,sm6m7e$,smki$,plm1m11p$, &
+    cm3_g4o$,cxirri_m$,sm3m6$,cm3_m6e$,clm1p$,chm6e$,clm6e$,clm4n$, &
+    clq6s$
+    INTEGER :: xdampingd1m$,swwrite$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

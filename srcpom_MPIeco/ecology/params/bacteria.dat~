@@ -1,0 +1,56 @@
+************************************************************************
+**  bacteria.dat                                                      **
+**  data file for pelagic bacteria model                              **
+************************************************************************
+**  Generic model derived from ERSEM v11                              **
+**  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+**  Email jcb@pml.ac.uk                                               **
+**  October 1997                                                      **
+************************************************************************
+
+*#DEF-INT-PAR
+	iswBlim$ = 2  
+* Switch to select nutrient limitation type
+
+
+*#DEF-PAR
+
+*************** Bacterial parameters *********************************** 
+
+        sumB1$   =  5.0
+* Max. uptake B1 as fraction of biomass at 10 C
+        chdB1o$  =  0.3125    
+* miOXM constant
+	puR6_B1$ =  0.01      
+* fraction of R8-pool available for B1
+        puB1$    =  0.15       
+* bacterial efficiency
+        puB1o$   =  0.1
+* bacterial efficiency at low oxygen concs
+        q10B1$   =  2.0
+* Q10 for metabolic processes
+	srsB1$   =  0.001
+* rest respiration at 10 deg.C
+	sdB1$    =  0.01
+* mortality
+	qnB1c$   =  0.02      
+* Max cell-quotum N in B1
+	qpB1c$   =  0.0015    
+* Max cell-quotum P in B1
+	chB1p$   =  0.05      
+* Michaelis constant for P uptake
+	chB1n$   =  0.5       
+* Michaelis constant for N uptake
+	redfield$ =  6.625     
+* C:N ratio (Redfield)
+	sR1N4$   = 0.05       
+* dissolution of R1 to Inorganic nutrients (day-1)
+	sR1N1$   = 0.05      
+* dissolution of R1 to Inorganic nutrients (day-1)
+
+************* nitrification parameters *********************************
+
+	sN4N3$   =  0.05      
+* relative nitrification rate
+	cess$    = 1000.0     
+* conc at which relative rate of nitri is 0.01

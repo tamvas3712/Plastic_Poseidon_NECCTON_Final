@@ -1,0 +1,21 @@
+!************************************************************************
+! VALUES READ FROM ox.dat
+!************************************************************************
+! ************************************************************************
+! **  file:  ox.dat                                                     **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! #def-int-par
+! iswo2$ = 1
+! #def-par
+! reacon$ =  0.96      * relative rate  of reaeration (1/m)
+! ct0$    =  0.023
+
+    COMMON/ox/iswo2X,iswASFLUX,iswtalk,iswCO2X,ct0X
+    REAL*8 :: ct0X
+    INTEGER :: iswo2X,iswASFLUX,iswtalk,iswCO2X
+

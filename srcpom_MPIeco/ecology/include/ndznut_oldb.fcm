@@ -1,0 +1,55 @@
+!************************************************************************
+! VALUES READ FROM ndznut_oldb.dat
+!************************************************************************
+! ************************************************************************
+! **                                                                    **
+! ** version 11   may 1996                                              **
+! **                                                                    **
+! ************************************************************************
+! **  file: ndznut_oldb.dat                                             **
+! **               parameters for oldenburg benthic nutrient dynamics   **
+! ************************************************************************
+! #def-par
+! *----------------------
+! * buffer - convergence
+! *----------------------
+! relax_o$  = 5.0        * day, relaxation time for layers
+! relax_m$  = 5.0        * day, relaxation time for layers
+! *------------------------------------
+! *  diffusion and adsorption
+! *------------------------------------
+! edz_1$    = 0.00005     * m2/day, diffusion-constant
+! edz_2$    = 0.00005
+! edz_3$    = 0.00005
+! edz_mix$  = 20.0       * m/day, epibenthic mixing const
+! m1ads$    = 25.0       * adsorption of phosphate in ox.layer
+! m11ads$   = 2.0        * adsorption of phosphate in anox.layer
+! m4ads$    = 3.0        * adsorption of ammonium
+! *------------------------------------
+! * nitrification and denitrification:
+! *------------------------------------
+! sm4m3$    = 4.0        * 1/day,  nitrification
+! hm4m3$    = 10.0       * suppression of nitrification
+! q10nit$   = 2.0        * q10 for nitrification
+! hm3g4$    = 1.0        * nitrate limitation of denitr.
+! * treatment of anaerobic respiration
+! pammon$   = 0.5        * fraction of h2-oxygen-consumtion
+!                        * taken from no3 (remainder from
+!                        * metal oxides and other electron
+!                        * acceptors
+! pdenit$   = 0.0        * fraction of pammon$ denitrified
+!                        * in n2. the remainder into nh4.
+!                        * pdenit$ must be 0 in the closed system
+! *------------------------------------
+! * silicate regeneration
+! *------------------------------------
+! sq6m5$    = 0.007      * silicate regeneration rate,1/day
+    COMMON/ndznut_oldb/relax_o$,relax_m$,edz_1$,edz_2$,edz_3$, &
+    edz_mix$,m1ads$,m11ads$,m4ads$,sm4m3$,hm4m3$,q10nit$,hm3g4$, &
+    pammon$,pdenit$,sq6m5$
+    REAL :: relax_o$,relax_m$,edz_1$,edz_2$,edz_3$,edz_mix$,m1ads$, &
+    m11ads$,m4ads$,sm4m3$,hm4m3$,q10nit$,hm3g4$,pammon$,pdenit$, &
+    sq6m5$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

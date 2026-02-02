@@ -1,0 +1,40 @@
+#srcdir=/home/hcmr/ersem/adamant/med_run/Run2000_2005/src_MedGasNew/ecology/
+#srcdir=/home/hcmr/ersem/adamant/med_run2/RunDepo/src_MedGasNew/ecology/
+srcdir=../../../../ARG240_POS2/Run2012_2015mpi/srcpom_MPI/ecology/
+for file in *.F
+
+
+do 
+echo $file >>dif2.out
+sdiff -s $file $srcdir$file >>dif2.out  
+
+done
+
+for file in include/*.h
+
+
+do
+echo $file >>dif2.out
+sdiff -s $file $srcdir$file >>dif2.out
+
+done
+
+for file in include/*.fcm
+
+
+do
+echo $file >>dif2.out
+sdiff -s $file $srcdir$file >>dif2.out
+
+done
+
+
+for file in params/*dat
+
+
+do
+echo $file >>dif2.out
+sdiff -s $file $srcdir$file >>dif2.out
+
+done
+

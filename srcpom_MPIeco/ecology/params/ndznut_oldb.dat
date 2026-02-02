@@ -1,0 +1,70 @@
+!***********************************************************************
+!*                                                                    **
+!* Version 11   May 1996                                              **
+!*                                                                    **
+!***********************************************************************
+!*  File: ndznut_oldb.dat                                             **
+!*               parameters for oldenburg benthic nutrient dynamics   **
+!***********************************************************************
+
+! DEF-PAR
+
+!----------------------
+! BUFFER - CONVERGENCE
+!----------------------
+
+    relax_o$  = 5.0
+! day, relaxation time for layers
+    relax_m$  = 5.0
+! day, relaxation time for layers
+
+!------------------------------------
+!  Diffusion and Adsorption
+!------------------------------------
+
+    EDZ_1$    = 0.00005
+! m2/day, Diffusion-constant
+    EDZ_2$    = 0.00005
+    EDZ_3$    = 0.00005
+    EDZ_mix$  = 20.0
+! m/day, epibenthic mixing const
+    M1ads$    = 25.0
+! adsorption of phosphate in ox.layer
+    M11ads$   = 2.0
+! adsorption of phosphate in anox.layer
+    M4ads$    = 3.0
+! adsorption of ammonium
+
+!------------------------------------
+! Nitrification and Denitrification:
+!------------------------------------
+
+    sM4M3$    = 4.0
+! 1/day,  Nitrification
+    hM4M3$    = 10.0
+! suppression of Nitrification
+    q10nit$   = 2.0
+! Q10 for Nitrification
+
+    hM3G4$    = 1.0
+! Nitrate limitation of denitr.
+
+! Treatment of anaerobic respiration
+    pammon$   = 0.5
+! Fraction of H2-oxygen-consumtion
+! taken from NO3 (remainder from
+! metal oxides and other electron
+! acceptors
+    pdenit$   = 0.0
+! fraction of pammon$ denitrified
+! in N2. The remainder into NH4.
+! pdenit$ must be 0 in the closed system
+
+!------------------------------------
+! Silicate regeneration
+!------------------------------------
+
+    sQ6M5$    = 0.007
+! silicate regeneration rate,1/day
+
+

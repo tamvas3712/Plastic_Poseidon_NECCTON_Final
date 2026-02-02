@@ -1,0 +1,33 @@
+!***********************************************************************
+!*                                                                    **
+!* Version 11   May 1996                                              **
+!*                                                                    **
+!***********************************************************************
+!* FILE struc.def Record structure definitions for the benthic models **
+!***********************************************************************
+
+! Flux structures:
+     
+!      STRUCTURE /cnps/
+!          REAL c,n,p,s
+!      END STRUCTURE
+
+!      STRUCTURE /npso/
+!          REAL n,p,s,o2,co2,no3,n2
+!      END STRUCTURE
+
+! Vertical profiles of benthic nutrients:
+!      STRUCTURE /Profile/
+!          REAL s1,s2,s3,a0,a1,a2,a3,v1,v2,v3,m1,m2,m3,mdel,d_
+!      END STRUCTURE
+
+! For extraction of net fluxes from source terms:
+    LOGICAL :: initEx,doEx
+    PARAMETER (initEx = .TRUE., doEx = .FALSE.)
+
+! Oxygen equivalents - the value for o2 is 1 by our definition:
+    REAL :: xo2$,xco2$,xno3$,xn2$
+    PARAMETER (xo2$  = 1.0, &
+    xco2$ = 1.0, xno3$ = 2.0, xn2$ = 0.75)
+
+

@@ -1,0 +1,112 @@
+#
+# POM makefile
+#
+
+#-----------------------------------------------------------------------
+# Settings that depend on the system and the compiler
+#-----------------------------------------------------------------------
+# Set macros
+CPP = cpp -P -w
+#CPP = cpp -P -C
+#CPP = gpp -P -traditional
+#CPP = fpp -P -traditional
+#CPP = ifort -fpp  
+#FC = mpif90
+FC = mpiifort
+#FC          = /home/opt/mpich3/bin/mpif90
+
+#LD = mpif90
+LD = mpiifort
+CLEAN = rm
+# Set libraries and include files
+#NETCDFINC = -I/opt/UCAR/pnetcdf/include
+#NETCDFLIB = -L/opt/UCAR/pnetcdf/lib
+#NETCDFINC = -I/apps/libraries/pnetcdf/1.6.1/intel/include
+#NETCDFLIB = -L/apps/libraries/pnetcdf/1.6.1/intel/lib
+
+#server-compilation
+NETCDFINC = -I/opt/pnetcdf-1.11.0/include
+NETCDFLIB = -L/opt/pnetcdf-1.11.0/lib
+#laptop-compilation
+#NETCDFINC = -I/usr/local/include
+#NETCDFLIB = -L/usr/local/lib -lpnetcdf
+
+#FFLAGS = -O3 -fp-model precise -save  -align -zero  -w -mcmodel large -shared-intel $(NETCDFINC) $(INCLUDES)
+FFLAGS = -O3 -fp-model precise -save  -align -init=zero  -w -mcmodel large -shared-intel $(NETCDFINC) $(INCLUDES)
+
+#Ecology and Assim in Hydro
+#CPPFLAGS = -Dsshassim -DERSEM -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run -Dvarload -Dvarq
+
+#Assim in Hydro (No ecology)
+#CPPFLAGS = -Dsshassim -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run -Dvarload -Dvarq
+
+#Ecology and (No Assim) 
+#CPPFLAGS = -Dfree -DERSEM -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run -Dvarload -Dvarq
+
+#Hyd only (prepare states)
+#CPPFLAGS =  -Dfree -Dprepare_states -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run
+
+#Hyd only 
+CPPFLAGS = -Dfree -Dpresent -Dfreshwater -DNile -Dfree_OBC -Dorlanski -DMED -Dinitial_check  -Dcoarse_run $(NETCDFINC)
+
+
+LIBS = $(NETCDFLIB) -lpnetcdf -L./ecology -lecology
+
+#KTSIARAS
+INCLUDES   = -I./ecology/include -I./ecology/params -I./area/med10
+
+
+#-----------------------------------------------------------------------
+# Set the executable
+#-----------------------------------------------------------------------
+#BIN = ../pomecoAssim.exe
+#BIN = ../pom.exe
+BIN = ../bin/pom.exe
+#BIN = ../pomAssim.exe
+
+
+#-----------------------------------------------------------------------
+# Define source directory
+#-----------------------------------------------------------------------
+SRCDIR = pom
+
+#-----------------------------------------------------------------------
+# Define objects
+#-----------------------------------------------------------------------
+OBJS = parallel_mpi.o   \
+       io_pnetcdf.o     \
+       solver.o         \
+       bounds_forcing.o \
+       advance.o        \
+       initialize.o     \
+       add_subs.o     	\
+       pom.o
+VPATH = $(SRCDIR)
+
+#-----------------------------------------------------------------------
+# Set implicit rules for compilation
+#-----------------------------------------------------------------------
+%.o: %.f90
+	@echo
+	$(FC) -c $(FFLAGS) $<
+
+#-----------------------------------------------------------------------
+# Set implicit rules for dependencies
+#-----------------------------------------------------------------------
+%.f90: %.F90
+	@echo
+	$(CPP) $(CPPFLAGS) $< > $*.f90
+
+#-----------------------------------------------------------------------
+# Create the executable
+#-----------------------------------------------------------------------
+$(BIN): $(OBJS) ../ecology/libecology.a
+	@echo
+	#$(LD) $(FFLAGS) -o $(BIN) $(OBJS) $(CPPFLAGS) $(LIBS)
+	$(LD) $(FFLAGS) -o $(BIN) $(OBJS) $(LIBS)
+
+#-----------------------------------------------------------------------
+# Cleaning target
+#-----------------------------------------------------------------------
+clean:
+	@rm -f *.o *.mod

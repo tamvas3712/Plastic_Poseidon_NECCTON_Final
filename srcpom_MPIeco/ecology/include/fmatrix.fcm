@@ -1,0 +1,44 @@
+!************************************************************************
+! VALUES READ FROM fmatrix.dat
+!************************************************************************
+! ************************************************************************
+! **  this file specifies the feeding matrix and preferences            **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! sup2_z6$ =  0.5
+! sup3_z6$ =  1.0
+! suz6_z6$ =  0.5
+! sub1_z6$ =  1.0
+! sup1_z5$ =  0.0
+! sup2_z5$ =  1.0
+! sup3_z5$ =  0.2
+! sup4_z5$ =  0.5
+! suz5_z5$ =  0.5
+! suz6_z5$ =  1.0
+! sub1_z5$ =  0.2
+! sup1_z4$ =  0.8
+! sup2_z4$ =  0.5
+! sup3_z4$ =  0.0
+! sup4_z4$ =  1.0
+! suz5_z4$ =  0.5
+! suz6_z4$ =  0.2
+! sub1_z4$ =  0.0
+! sur8_z4$ =  0.0
+! sur4_z4$ =  0.0
+! suz4_z4$ =  0.5
+    COMMON/fmatrix/sup2_z6$,sup3_z6$,suz6_z6$,sub1_z6$,sup1_z5$, &
+    sup2_z5$,sup3_z5$,sup4_z5$,suz5_z5$,suz6_z5$,sub1_z5$,sup1_z4$, &
+    sup2_z4$,sup3_z4$,sup4_z4$,suz5_z4$,suz6_z4$,sub1_z4$,sur6_z4$, &
+    suz4_z4$
+    REAL :: sup2_z6$,sup3_z6$,suz6_z6$,sub1_z6$,sup1_z5$,sup2_z5$, &
+    sup3_z5$,sup4_z5$,suz5_z5$,suz6_z5$,sub1_z5$,sup1_z4$,sup2_z4$, &
+    sup3_z4$,sup4_z4$,suz5_z4$,suz6_z4$,sub1_z4$,sur6_z4$, &
+    suz4_z4$
+     
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

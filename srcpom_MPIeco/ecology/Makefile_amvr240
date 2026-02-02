@@ -1,0 +1,67 @@
+#
+SRC	=	\
+		advtl_linCor1.F\
+		iecology.F\
+		mappings2.F\
+		mappings.F\
+		pom2ersem.F\
+		proft2.F\
+		transport.F\
+		adv_inputs.F\
+		eco_subs.F\
+		ben_algae.F\
+		ben_bac.F\
+		ben_gen.F\
+		ben_phys.F\
+		ben_zoo.F\
+		bennut.F\
+		benthos.F\
+		budget.F\
+		calc_forcing.F\
+		ecology.F\
+		general.F\
+		generic_trsp.F\
+		integration.F\
+		mesozoo.F\
+		microbial.F\
+		microzoo.F\
+		gas_dynamicsOFF.F\
+		pel.F\
+		pprod.F\
+		reset_fluxes_to_zero.F\
+		set_initial_conditions.F\
+
+CPPFLAGS =     -Dpresent  -DERSEM -Dfreshwater -Dpalma -Dradiation -Dcoarse_run -Dfine_run 
+
+
+CPP             = cat $< | ifort -P 
+
+RM              = rm -f
+
+FC = ifort
+OPTFLAGS = -O3 -fp-model precise
+LANGFLAGS = -save  -align -zero -tpp2 -w -mcmodel medium -shared-intel
+
+FFLAGS =  $(OPTFLAGS) $(LANGFLAGS) $(INCLUDES)
+INCLUDES = -I../ -I../area/amvr240 -I./include -I./params  -I./include
+
+APP     = libecology.a
+
+OBJECTS = $(SRC:.F=.o)
+#.SUFFIXES: .o .f .F
+
+$(APP): $(OBJECTS)
+	xiar -c -r -s $(APP) $(OBJECTS)
+
+
+.F.f:
+	$(CPP) $(CPPFLAGS)  > $@
+.f.o:
+	$(FC) $(FFLAGS) -c $<
+
+
+# Cleaning options.
+clean:
+#	$(RM) $(EXEDIR)/pom_naeg60_low *.o 
+	-rm -f $(APP) $(OBJS) *.mod *.il *.o
+

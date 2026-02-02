@@ -1,0 +1,34 @@
+!************************************************************************
+! VALUES READ FROM mesozoo.dat
+!************************************************************************
+! ************************************************************************
+! **  mesozoo.dat                                                       **
+! **  data file for mesozooplankton predation model                     **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! #def-par
+! chuz4c$    =  100.0     * food concentration where relative uptake is .5
+! sumz4$     =  0.5       * max. relative daily uptake as a fraction of biomass
+! puz4$      =  0.6       * mesoplankton assimilation efficiency
+! q10z4$     =  2.1       * q10 value for z4
+! srsz4$     =  0.02      * respiration rate of z4 at 10 deg. cels.
+! pu_eaz4$   =  0.5       * excreted fraction of uptake (activity excretion)
+! pu_earz4$  =  0.9       * excreted fraction of uptake (activity excretion)
+! minfoodz4$ =  10.0      * feeding threshold
+! sdz4o$     =  0.25      * mortality due to oxygenlimitation
+! sdz4$      =  0.05      * temp. indep. mortality
+! pe_r1z4$   =  0.5       * fraction of excretion by z4 going to r1
+! chrz4o$    =  7.8125    * oxygen saturation where respiration is .5
+! *note chuz4c$ / puz4 value is for compilation only****************************
+! *these need re-parameterisation
+    COMMON/mesozoo/chuz4c$,sumz4$,puz4$,q10z4$,srsz4$,pu_eaz4$, &
+    pu_earz4$,minfoodz4$,sdz4o$,sdz4$,pe_r1z4$,chrz4o$
+    REAL :: chuz4c$,sumz4$,puz4$,q10z4$,srsz4$,pu_eaz4$,pu_earz4$, &
+    minfoodz4$,sdz4o$,sdz4$,pe_r1z4$,chrz4o$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

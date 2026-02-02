@@ -1,0 +1,221 @@
+************************************************************************
+**  ndzprod.dat      data file for phytoplankton model                **
+************************************************************************
+**  Generic model derived from ERSEM v11                              **
+**  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+**  Email jcb@pml.ac.uk                                               **
+**  October 1997                                                      **
+************************************************************************
+** The used Redfield ratio is expressed as mmol N (P)/ mg C.          **
+************************************************************************
+
+*#DEF-INT-PAR
+
+	Limnut$   = 0         
+* Determines nutrient limitation type 
+* Limnut$ = 0   for multiplicative limitation
+* Limnut$ = 1   for liebig limitation
+* Limnut$ = 2   for WQI method
+
+
+	iswLtyp$ = 3
+* Switch between diffferent light-production functions ("light type"):
+*     iswLtyp$ = 0 : Steele (old ERSEM)  y*exp(1-y)
+*     iswLtyp$ = 1 : Steele (Simpson)    y*exp(1-y)
+*     iswLtyp$ = 2 : Ebenhoeh            2y/(1+y^2)
+*     iswLtyp$ = 3 : ramp                min(1,y)
+*     y = irradiance/optimal 
+
+
+	iswTPII$ = 1
+* switch to select whether the characteristic PIi is transported or not.
+*   = 0 not transported
+*   = 1 transported
+
+*oneday$ = 1
+
+
+*#DEF-PAR
+
+************* General parameters ***************************************
+
+	clPIi$    =  4.0      
+* minimum value of IOPT
+	ruPIi$    = 0.25       
+* maximum daily shift in IOPT
+	pEIR_EOW$ = 0.50       
+* P-synthetically available radiance Aksnes & Lie 1990
+	addepth$  = 10.0       
+* adaptation depth
+	qnRPIc$   = 0.0126     
+* Redfield
+	qpRPIc$   = 0.7862E-3  
+* Redfield
+	
+
+************* Diatom parameters ****************************************
+
+c	sumP1$    = 3.5        
+        sumP1$    = 2.0
+* maximal productivity of diatoms at 10 deg. C
+	q10P1$    = 2.50       
+* q10 P1
+	srsP1$    = 0.20       
+* resp. rate of pelagic diatoms at 10 deg.C
+c	pu_eaP1$  = 0.001       
+        pu_eaP1$  = 0.1
+* fraction of p-prod. of P1 excreted as  PLOC/PDET
+	pu_raP1$  = 0.10       
+* activity respiration of P1
+	chP1s$    = 0.3       
+* half-value of SIO4-limitation (mmol/m3)
+
+	qnlP1c$   = 0.00687    
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	qplP1c$   = 0.4288E-3  
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	xqcP1p$   = 1.0        
+* multiplication factor for critical P:C ratio
+	xqcP1n$   = 1.0        
+* multiplication factor for critical N:C ratio
+	xqnP1$    = 2.0
+	xqpP1$    = 2.0
+	quP1n3$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3)
+	quP1n4$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3)
+	qurP1p$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	qsP1c$    = 0.03       
+* max. quotum Si in P1
+
+	esNIP1$   = 0.7        
+* Nut. limitation val below which sedimentation occurs
+c	resP1m$   = 0.0  
+        resP1m$   = 5.0      
+* sinking velocity (m/per day under total nutr. lim
+	sdoP1$    = 0.05       
+* lysis rate (1/day)
+
+
+************* Flagellate parameters ************************************
+
+c	sumP2$    = 3.7
+        sumP2$    = 2.7
+* maximal productivity of flagellates at 10 deg. C
+	q10P2$    = 2.0        
+* doubling temp. P2
+	srsP2$    = 0.2        
+* resp. rate of phytoplankton at 10 deg.C
+c	pu_eaP2$  = 0.002
+        pu_eaP2$  = 0.1
+* fraction of p-prod. of P2 excreted as  PLOC/PDET
+	pu_raP2$  = 0.1
+* activity respiration of P2
+
+	qnlP2c$   = 0.00687    
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	qplP2c$   = 0.4288E-3  
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	xqcP2p$   = 1.0        
+* multiplication factor for critical P:C ratio
+	xqcP2n$   = 1.0        
+* multiplication factor for critical N:C ratio
+	xqnP2$    = 2.0
+	xqpP2$    = 2.0
+	quP2n3$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	quP2n4$   = 0.0025
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	qurP2p$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+
+	esNIP2$   = 0.75       
+* Nut. limitation val below which sedimentation occurs
+	resP2m$   = 0.0        
+* sinking velocity (m/per day under total nutr. lim
+	sdoP2$    = 0.05       
+* lysis rate (1/day)
+
+
+************* Picophytoplankton parameters ******************************
+
+c	sumP3$    = 5.0
+        sumP3$    = 3.5
+* maximal productivity of flagellates at 10 deg. C
+	q10P3$    = 2.0        
+* doubling temp. P3
+	srsP3$    = 0.2
+* resp. rate of phytoplankton at 10 deg.C
+c	pu_eaP3$  = 0.002
+        pu_eaP3$  = 0.1
+* fraction of p-prod. of P3 excreted as  PLOC/PDET
+	pu_raP3$  = 0.1
+* activity respiration of P3
+
+	qnlP3c$   = 0.00687   
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	qplP3c$   = 0.4288E-3  
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	xqcP3p$   = 1.0        
+* multiplication factor for critical P:C ratio
+	xqcP3n$   = 1.0        
+* multiplication factor for critical N:C ratio
+	xqnP3$    = 2.0
+	xqpP3$    = 2.0
+	quP3n3$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	quP3n4$   = 0.0025
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	qurP3p$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+
+	esNIP3$   = 0.75       
+* Nut. limitation val below which sedimentation occurs
+	resP3m$   = 0.0        
+* sinking velocity (m/per day under total nutr. lim
+	sdoP3$    = 0.05       
+* lysis rate (1/day)
+
+************* "Inedible" phytoplankton parameters ***********************
+
+c	sumP4$    = 3.5
+        sumP4$    = 1.5
+* maximal productivity of inedibles at 10 deg. C
+	q10P4$    = 2.0       
+* doubling temp. P4
+	srsP4$    = 0.2
+* resp. rate of phytoplankton at 10 deg.C
+c	pu_eaP4$  = 0.001
+        pu_eaP4$  = 0.1
+* fraction of p-prod. of P4 excreted as  PLOC/PDET
+	pu_raP4$  = 0.1
+* activity respiration of P4
+
+	qnlP4c$   = 0.00687    
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	qplP4c$   = 0.4288E-3  
+* 0.5454 * Redfield	(based on 1.2 struc vs cell)
+	xqcP4p$   = 1.0        
+* multiplication factor for critical P:C ratio
+	xqcP4n$   = 1.0        
+* multiplication factor for critical N:C ratio
+	xqnP4$    = 2
+	xqpP4$    = 2
+	quP4n3$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	quP4n4$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+	qurP4p$   = 0.0025     
+* Aksnes & Egge, 1991 (1/(d.mgC/m3))
+
+	esNIP4$   = 0.75      
+* Nut. limitation val below which sedimentation occurs
+	resP4m$   = 5.0  
+c        resP4m$   = 5.0      
+* sinking velocity (m/per day under total nutr. lim
+c	seoP4$    = 0.001       
+        seoP4$    = 0.0
+* extra mortality rate at 100 mgC/m3 P4 (1/day)
+	sdoP4$    = 0.05       
+* lysis rate (1/day)

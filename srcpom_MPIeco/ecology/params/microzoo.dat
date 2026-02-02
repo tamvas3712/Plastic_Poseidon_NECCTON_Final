@@ -1,0 +1,85 @@
+!***********************************************************************
+!*  microzoo.dat                                                      **
+!*  data file for microzooplankton and pelagic bacteria model         **
+!*  Z5    Microzooplankton                                            **
+!*  Z6    Heterotrophic flagellates                                   **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+
+! DEF-PAR
+
+!************** Microzooplankton parameters ****************************
+
+!	chuZ5c$  = 50.0
+    chuZ5c$  = 25.0
+! food concentration where relative uptake is .5
+    sumZ5$   =  1.2
+! max. relative daily uptake as a fraction of biomass
+    puZ5$    =  0.5
+! microplankton assimilation efficiency
+    pe_R1Z5$ =  0.5
+! fraction of excretion by Z5 going to R1
+    q10Z5$   =  2.0
+! Q10 value for Z5
+    srsZ5$   =  0.02
+! Respiration rate of Z5 at 10 deg. Cels.
+    chrZ5o$  =  7.8125
+! oxygen SATURATION where respiration is .5
+    pu_eaZ5$ =  0.5
+! excreted fraction of uptake (activity excretion)
+    sdZ5o$   =  0.25
+! mortality due to oxygenlimitation
+    sdZ5$    =  0.05
+! Temp. indep. mortality
+    qnZ5c$   =  0.0167
+! max. quotum N micpl
+    qpZ5c$   =  0.001
+! max. quotum P micpl
+!	minfoodZ5$ = 10.0
+    minfoodZ5$ = 5.0
+    stempZ5n$ = 0.5
+    stempZ5p$ = 0.5
+
+!************** Heteroflag. parameters *********************************
+
+    chuZ6c$  =60.0
+!        chuZ6c$  =40.0
+!       chuZ6c$  =250.0
+! food concentration where relative uptake is .5
+    sumZ6$   =  4.0
+! max. relative daily uptake as a fraction of biomass
+    puZ6$    =  0.4
+! heteroflag assimilation efficiency
+    pe_R1Z6$ =  0.5
+! fraction of excretion by heteroflag going to PLOC
+    q10Z6$   =  2.0
+! Q10 value for heteroflag
+    srsZ6$   =  0.02
+! Respiration rate of heteroflag at 10 deg. Cels.
+    chrZ6o$  =  7.8125
+! oxygen SATURATION where respiration is .5
+    pu_eaZ6$ =  0.5
+! excreted fraction of uptake (activity excretion)
+    sdZ6o$   =  0.25
+! mortality due to oxygenlimitation
+    sdZ6$    =  0.05
+! Temp. indep. mortality
+    qnZ6c$   =  0.0167
+! max. quotum N heteroflag
+    qpZ6c$   =  0.001
+! max. quotum P heteroflag
+!	minfoodZ6$ = 40.0
+    minfoodZ6$ = 20.0
+!       minfoodZ6$ = 100.0
+! Lower threshold (mgC/m3) for feeding
+
+    stempZ6n$ = 0.5
+! Damping coefficient in N-excr. calculation (-)
+    stempZ6p$ = 0.5
+! Damping coefficient in P-excr. calculation (-)
+

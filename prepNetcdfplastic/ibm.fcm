@@ -1,0 +1,58 @@
+!--IBM parameters
+     
+    include 'ibm.dat'
+
+
+!--IBM variables
+
+!--generic attributes
+    integer :: nsi
+    common /blkibm/ nsi                           ! number of SIs
+    integer :: variant,variant_p,nempty,nempty1,indsi,nschoo,species
+    common /blkibm/ species(nmax)                     ! S.I species / used for type of plastic (micro/macro)
+    common /blkibm/ variant(nmax),variant_p(nmax)         ! S.I variant / used for size-type of plastic
+    common /blkibm/ nempty(nmax)                  ! index of non-active S.I
+    common /blkibm/ nschoo(nmax)                  ! number of schools per si (max 2 in gathersi)
+!--space attributes
+    integer :: ref,isi,jsi,iarea
+    character(250) :: ccharea,ccharea1,ccharea2
+    character(250) :: charea,charea2
+    real ::    xsi,ysi,fdep,ffsmi,topo,rbt,fou,dista
+    common /blkibm/ isi(nmax),jsi(nmax)           ! lower left grid point of S.I position
+    common /blkibm/ xsi(nmax),ysi(nmax)           ! lon,lat position of S.I
+    common /blkibm/ ref(nmax)                     ! flag for S.I location status
+    common /blkibm/ iarea(nmax)                   ! init area of S.I
+    common /blkibm/ charea(nmax),charea2(nmax)                   ! init area of S.I
+    common /blkibm/ fdep(nmax)                    ! depth of S.I
+    common /blkibm/ ffsmi                         ! fish mask value (from ffsm(i,j) in ersem_fish)
+    common /blkibm/ topo(nmax)                    ! bathymetry in SI location
+    common /blkibm/ rbt(nmax)                     ! time(hours) on beach
+    common /blkibm/ fou(nmax)                     ! biofouling thickness(m)
+    common /blkibm/ dista(nmax)                     ! travelled distance (m)
+
+!--movement attributes
+    real :: gradxi,gradyi,gradxi_h,gradyi_h,tempxi,tempyi
+    real :: velsi,toposi,speed,densa
+    real :: fixcg,fiycg
+    real *4 disfi,fmorpor,profit
+    integer :: pflag
+    common /blkibm/ gradxi(nmax),gradyi(nmax)     ! food gradient of S.I
+    common /blkibm/ gradxi_h(nmax),gradyi_h(nmax) ! topo gradient of S.I
+    common /blkibm/ tempxi(nmax),tempyi(nmax)     ! temperature gradient of SI
+    common /blkibm/ velsi(nmax)                   ! fish velocity corection=f(food)
+    common /blkibm/ toposi(nmax)                  ! fish velocity corection=f(topo)
+    common /blkibm/ speed(nmax)                   ! fish speed
+    common /blkibm/ pflag(nmax)                   ! patch flag for gravity center
+    common /blkibm/ fixcg(nvariantsmax,pareas)        !center of gravity for x dimension
+    common /blkibm/ fiycg(nvariantsmax,pareas)        !center of gravity for y dimension
+    common /blkibm/ disfi(nmax),fmorpor(nmax)     !distance from port??
+    common /blkibm/ profit(nmax)                  !profit??
+    common /blkibm/ densa(nmax)                   ! density
+
+!--population
+    integer :: iflagnew,icountdays
+
+    common /blkibm/ iflagnew(nmax)                ! flag for new S.Is
+    common /blkibm/ icountdays(nmax)              ! count days of SI (for larvae growth validation)
+
+

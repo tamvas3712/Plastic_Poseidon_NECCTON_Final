@@ -1,0 +1,189 @@
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+							      |	      COMMON/ox/iswo2X,iswASFLUX,iswtalk,iswCO2X
+      COMMON/ox/iswo2X,iswASFLUX,iswtalk,iswCO2X,ct0X	      |	      COMMON/ox/reaconX,ct0X
+      REAL*8 ct0X					      |	      REAL*8 reaconX,ct0X
+							      |	 
+							      >	C      REAL timcos,timser,timsin
+							      >	C      external timcos,timser,timsin
+pel.fcm
+							      >	C      REAL timcos,timser,timsin
+							      >	C      external timcos,timser,timsin
+pprod.fcm
+sesame.fcm
+     $     zero$, pvol, parea, pdepth, bathi,advcor, zdepth,  |	     $     zero$, pvol, parea, pdepth,advcor,pdens
+     $     iswy5$, iswa1$, iswa2$, iswa3$, iswben$, iswki$,   |	     $     iswy5$, iswa1$, iswa2$, iswa3$, iswben$, iswki$, i
+     $     parea(N_COMP), pdepth(N_COMP),bathi(n_upper$),     |	     $     parea(N_COMP), pdepth(N_COMP),advcor(I_STATE),pden
+     &     advcor(I_STATE), zdepth(N_COMP), pdens(N_COMP)     <
+      COMMON /BOEON/ iswfish$,iswfishdyn$,iswfishdynnut$      <
+      integer itr,ibou					      |
+							      >	      integer itr
+      COMMON /iTransport/ itr(I_STATE),ibou(I_STATE)	      |	      COMMON /iTransport/ itr(I_STATE)
+     $     qpr6c(N_COMP), qsr6c(N_COMP),qnr1c(N_COMP),qpr1c(N |	     $     qpr6c(N_COMP), qsr6c(N_COMP), 
+     $     in5a1(N_COMP),fPBZc(8,3,N_COMP)  		      |	     $     in5a1(N_COMP) ,
+      COMMON /BOEONgas/					      <
+     $     Bicarb(N_COMP), Carb(N_COMP),pco2w(N_COMP), fairmg |	     $     Bicarb(N_COMP), Carb(N_COMP),pco2w(N_COMP), fairmg
+							      >	 
+     $     qnr1c,qpr1c,					      <
+     $     in5a1,fPBZc  				      |	     $     in5a1 
+     $     ta, totA ,phx, Carba, Bicarb, Carb,pco2w, fairmg,  |	     $     ta, totA ,phx, Carba, Bicarb, Carb,pco2w, fairmg, 
+							      >	 
+							      >
+     ,iswki$,iswtemp$,iswecol$,iswbudg$,iswinp$,iswflux$,     |	     ,iswki$,iswfish$,iswtemp$,iswecol$,iswbudg$,iswinp$,iswf
+     ,iswlig$,iswzs$,iswforc$,iswspm$,iswco2$,iswtlim$,iben$, |	     ,iswlig$,iswzs$,iswforc$,iswspm$,iswco2$,iswtlim$,iben$,
+     ,iswFISH$,iswfishdyn$,iswfishdynnut$		      <
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm
+hydcoa.h
+mappings.h
+bacteria.fcm
+ben_records.fcm
+benthos.fcm
+d3morf.fcm
+fmatrix.fcm
+mesozoo.fcm
+microzoo.fcm
+ndznut_nioz.fcm
+ndznut_oldb.fcm
+nut_morf.fcm
+ox.fcm
+pel.fcm
+pprod.fcm
+sesame.fcm

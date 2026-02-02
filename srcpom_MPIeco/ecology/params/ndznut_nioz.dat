@@ -1,0 +1,113 @@
+!***********************************************************************
+!*                                                                    **
+!* Version 11   May 1996                                              **
+!*                                                                    **
+!***********************************************************************
+!*  File:  ndznut_nioz.dat                                            **
+!*                          parameters for benthic nutrient dynamics  **
+!***********************************************************************
+! def-par
+! rate parameters
+    sM4_M3n$=3.0
+!* first order constant for rate of nitrification (/day):
+    sQ6s_M5s$=.060
+!* first order constant for rate of dissolution of silicate.
+!*                                                 (/day)
+! adorption parameters:
+    pM1$=25.
+!* proportion of M1p adsorped to M1p dissolved (-)
+    pM11$=2.
+!* proportion of M11p adsorped to M11p dissolved (-)
+    pM4$=3.
+!* proportion of M4n adsorped to M4n dissolved (-)
+    pM5$=0.
+!* proportion of M5s adsorped to M5s dissolved (-)
+    pM6$=0.
+!* proportion of M6e adsorped to M6e dissolved (-)
+
+! temperature dpendence:
+    q10MI$=1.419
+!* q10 of temp. dependence of diffusion processes.
+    q10M4$=2.
+!* temperature dependence of nitrification.
+    q10M3$=2.
+!* temperature dependence of denitrification.
+    q10M5$=2.
+!* temperature dependence of dissolution
+
+! q-parameters:
+    qoM3n$=1.25
+!* mmol o2/mmol NO3 used for denitrification
+    qoM4n$=2
+!* mmol o2/mmol NH4 used for nitrification
+    qeM6o$=.5
+!* quotum between sulphide equivalents and mmol oxygen.
+
+! diffusion constants: calculated to 10 C* original values:
+    xdiffG2$=2.66E-4
+! 4.5E-4     ** oxygen
+    xdiffM1$=38.3e-6
+! 64.8e-6    ** phosphate
+    xdiffM3$=97.e-6
+! 164.e-6    ** nitrate
+    xdiffM4$=102.2e-6
+! 173.e-6    ** ammonium
+    xdiffM5$=20.7e-6
+! 35.e-6     ** dissolved silicate.
+    xdiffM6$=35.5e-6
+! 60.e-6
+! ( from: Yan-Hui LI and Sandra Gregory)
+
+    clD12m$=.01
+!* minimal distance between D1m and D2m
+    clM3n_D2m$=.5
+!* minimum conc.of NO3 at which anaerobc layer starts
+    chM5s$=1000.
+!* physical/chemical constant (mmMOl si /m3) at 10 C
+    cvM5s$=400.
+!* amplitude of chM5s$ driven by temperatue (q10m5=2)
+
+! parameters to calculate the factor to correct  the molecular diffusion
+! constant for the actual porosity.(from Berner)
+    poro_m$=.7
+    poro_h$=.876
+    poro_pl$=2.
+    poro_ph$=3.
+
+! def-int-par
+    xdampingD1m$=2
+! parameter to damp the changes in D1m
+
+!	swWRITE$(10):10*0
+!* flag for writng coefficients which describes gradients calculated
+!* by routines in solved_coupled.for
+
+! new parameters......
+
+! def-par
+    sM6M7e$=6.0
+! spec. rate of reoxidation of red.equiv.
+    smKI$=0.5
+    plM1M11p$=0.2
+! minimal proportion between M1 and M11p
+    cM3_G4o$= 100
+! Rate of mineralization at which sM3_G4n$=1.0
+    cxirri_m$=0.20
+! bioirrigation depth
+    sM3M6$=0.1
+! max. chemical reaction rate between no3 and sulphide
+    cM3_M6e$=2000.
+! affinity conc.
+    clM1p$=5.
+! conc. of phosphate under which adsorption is dependent
+! on concentration
+    chM6e$=600.0
+! conc. red.equiv above which anaerobic conditions exists.
+    clM6e$= 10.0
+! Concentration under which reoxidation (M6->M7) is limited
+    clM4n$=  8.0
+! Concentration under which nitrification is limited
+    clQ6s$= 12.0
+! Amount under which dissolution is limited
+
+

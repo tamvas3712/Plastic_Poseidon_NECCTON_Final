@@ -1,0 +1,31 @@
+!***********************************************************************
+!*  ndzpel.dat      general parameters for the pelagic models         **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+
+! DEF-PAR
+
+!************** Bacterial parameters ***********************************
+
+    uB1c_O2$ = 0.1115625
+! conversion of C (produced) into OX
+    urB1_O2$ = 0.1040625
+! conversion of C (respired) into OX
+
+
+!************ conversion factors ***************************************
+
+    uhP1c$   = 100.0
+! conversion factor chlorophyll-a to P1c(I)
+    uhP2c$   = 75.0
+! conversion factor chlorophyll-a to P2c(I)
+    uhP3c$   = 75.0
+! conversion factor chlorophyll-a to P3c(I)
+    uhP4c$   = 100.0
+! conversion factor chlorophyll-a to P4c(I)
+

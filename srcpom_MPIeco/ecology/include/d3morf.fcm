@@ -1,0 +1,36 @@
+!************************************************************************
+! VALUES READ FROM dd3morf.dat
+!************************************************************************
+! ************************************************************************
+! * values read from d3morf.dat
+! ************************************************************************
+! * ************************************************************************
+! * **  d3morf.dat      general parameters for the morphologic model    **
+! * ************************************************************************
+! *integer parameters:
+! #def-int-par
+! *number of boundaries:(but not used in this version)
+! n_bound$=20
+! #def-par
+! * constants to calculate the the vertical extinction coefficient in the
+! * water column:
+! eps0$(840): 840*0.04       * (1/m)
+! epsp1$=.5e-3     * (m2/mgc)
+! epsp2$=.4e-3     * (m2/mgc)
+! epsp3$=.4e-3     * (m2/mgc)
+! epsp4$=.4e-3     * (m2/mgc)
+! epsr6$=.1e-3     * (m2/mgc)
+! epsess$= .04e-03 * contribution of silt to light extinction (m2/mg)
+! xlatit$(1-84): 84*43.0
+! xcloud$(1-84): 84*0.0
+! ess$(1-840):840*1000
+
+    COMMON/dd3morf/n_bound$,eps0$(N_COMPg),epsp1$,epsp2$,epsp3$, &
+    epsp4$, &
+    epsr6$,epsess$,xlatit$(N_UPPER$g),xcloud$(N_UPPER$g),ess$(N_COMPg)
+    REAL :: eps0$,epsp1$,epsp2$,epsp3$,epsp4$,epsr6$,epsess$,xlatit$, &
+    xcloud$,ess$
+    INTEGER :: n_bound$,I
+
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

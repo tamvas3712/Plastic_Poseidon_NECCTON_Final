@@ -1,0 +1,2 @@
+ifort -mcmodel medium -shared-intel -o readIBM readIBM.f90
+

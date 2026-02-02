@@ -1,0 +1,143 @@
+!************************************************************************
+! VALUES READ FROM pprod.dat
+!************************************************************************
+! ************************************************************************
+! **  ndzprod.dat      data file for phytoplankton model                **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! ** the used redfield ratio is expressed as mmol n (p)/ mg c.          **
+! ************************************************************************
+! #def-int-par
+! limnut$   = 0
+! * determines nutrient limitation type
+! * limnut$ = 0   for multiplicative limitation
+! * limnut$ = 1   for liebig limitation
+! * limnut$ = 2   for wqi method
+! iswltyp$ = 3
+! * switch between diffferent light-production functions ("light type"):
+! *     iswltyp$ = 0 : steele (old ersem)  y*exp(1-y)
+! *     iswltyp$ = 1 : steele (simpson)    y*exp(1-y)
+! *     iswltyp$ = 2 : ebenhoeh            2y/(1+y^2)
+! *     iswltyp$ = 3 : ramp                min(1,y)
+! *     y = irradiance/optimal
+! iswtpii$ = 1
+! * switch to select whether the characteristic pii is transported or not.
+! *   = 0 not transported
+! *   = 1 transported
+! *oneday$ = 1
+! #def-par
+! ************* general parameters ***************************************
+! clpii$    =  4.0       * minimum value of iopt
+! rupii$    = 0.25       * maximum daily shift in iopt
+! peir_eow$ = 0.50       * p-synthetically available radiance aksnes & lie 1990
+! addepth$  = 10.0       * adaptation depth
+! qnrpic$   = 0.0126     * redfield
+! qprpic$   = 0.7862e-3  * redfield
+! 
+! ************* diatom parameters ****************************************
+! sump1$    = 2.0        * maximal productivity of diatoms at 10 deg. c
+! q10p1$    = 2.00       * q10 p1
+! srsp1$    = 0.10       * resp. rate of pelagic diatoms at 10 deg.c
+! pu_eap1$  = 0.05       * fraction of p-prod. of p1 excreted as  ploc/pdet
+! pu_rap1$  = 0.10       * activity respiration of p1
+! chp1s$    = 0.3        * half-value of sio4-limitation (mmol/m3)
+! qnlp1c$   = 0.00687    * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! qplp1c$   = 0.4288e-3  * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqcp1p$   = 1.0        * multiplication factor for critical p:c ratio
+! xqcp1n$   = 1.0        * multiplication factor for critical n:c ratio
+! xqnp1$    = 2.0
+! xqpp1$    = 2.0
+! qup1n3$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3)
+! qup1n4$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3)
+! qurp1p$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qsp1c$    = 0.03       * max. quotum si in p1
+! esnip1$   = 0.7        * nut. limitation val below which sedimentation occurs
+! resp1m$   = 5.0        * sinking velocity (m/per day under total nutr. lim
+! sdop1$    = 0.05       * lysis rate (1/day)
+! 
+! ************* flagellate parameters ************************************
+! sump2$    = 2.25       * maximal productivity of flagellates at 10 deg. c
+! q10p2$    = 2.0        * doubling temp. p2
+! srsp2$    = 0.1        * resp. rate of phytoplankton at 10 deg.c
+! pu_eap2$  = 0.2        * fraction of p-prod. of p2 excreted as  ploc/pdet
+! pu_rap2$  = 0.25       * activity respiration of p2
+! qnlp2c$   = 0.00687    * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! qplp2c$   = 0.4288e-3  * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqcp2p$   = 1.0        * multiplication factor for critical p:c ratio
+! xqcp2n$   = 1.0        * multiplication factor for critical n:c ratio
+! xqnp2$    = 2.0
+! xqpp2$    = 2.0
+! qup2n3$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qup2n4$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qurp2p$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! esnip2$   = 0.75       * nut. limitation val below which sedimentation occurs
+! resp2m$   = 0.0        * sinking velocity (m/per day under total nutr. lim
+! sdop2$    = 0.05       * lysis rate (1/day)
+! 
+! ************* picophytoplankton parameters ******************************
+! sump3$    = 3.15       * maximal productivity of flagellates at 10 deg. c
+! q10p3$    = 2.0        * doubling temp. p3
+! srsp3$    = 0.10       * resp. rate of phytoplankton at 10 deg.c
+! pu_eap3$  = 0.2        * fraction of p-prod. of p3 excreted as  ploc/pdet
+! pu_rap3$  = 0.25       * activity respiration of p3
+! qnlp3c$   = 0.00687    * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! qplp3c$   = 0.4288e-3  * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqcp3p$   = 1.0        * multiplication factor for critical p:c ratio
+! xqcp3n$   = 1.0        * multiplication factor for critical n:c ratio
+! xqnp3$    = 2.0
+! xqpp3$    = 2.0
+! qup3n3$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qup3n4$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qurp3p$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! esnip3$   = 0.75       * nut. limitation val below which sedimentation occurs
+! resp3m$   = 0.0        * sinking velocity (m/per day under total nutr. lim
+! sdop3$    = 0.05       * lysis rate (1/day)
+! 
+! ************* "inedible" phytoplankton parameters ***********************
+! sump4$    = 1.6        * maximal productivity of inedibles at 10 deg. c
+! q10p4$    = 2.0        * doubling temp. p4
+! srsp4$    = 0.10       * resp. rate of phytoplankton at 10 deg.c
+! pu_eap4$  = 0.05       * fraction of p-prod. of p4 excreted as  ploc/pdet
+! pu_rap4$  = 0.25       * activity respiration of p4
+! qnlp4c$   = 0.00687    * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! qplp4c$   = 0.4288e-3  * 0.5454 * redfield	(based on 1.2 struc vs cell)
+! xqcp4p$   = 1.0        * multiplication factor for critical p:c ratio
+! xqcp4n$   = 1.0        * multiplication factor for critical n:c ratio
+! xqnp4$    = 2
+! xqpp4$    = 2
+! qup4n3$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qup4n4$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! qurp4p$   = 0.0025     * aksnes & egge, 1991 (1/(d.mgc/m3))
+! esnip4$   = 0.75       * nut. limitation val below which sedimentation occurs
+! resp4m$   = 5.0        * sinking velocity (m/per day under total nutr. lim
+! seop4$    = 0.02       * extra mortality rate at 100 mgc/m3 p4 (1/day)
+! sdop4$    = 0.05       * lysis rate (1/day)
+    COMMON/pprod/limnut$,iswltyp$,iswtpii$,clpii$,rupii$,peir_eow$, &
+    addepth$,qnrpic$,qprpic$,sump1$,q10p1$,srsp1$,pu_eap1$,pu_rap1$, &
+    chp1s$,qnlp1c$,qplp1c$,xqcp1p$,xqcp1n$,xqnp1$,xqpp1$,qup1n3$, &
+    qup1n4$,qurp1p$,qsp1c$,esnip1$,resp1m$,sdop1$,sump2$,q10p2$, &
+    srsp2$,pu_eap2$,pu_rap2$,qnlp2c$,qplp2c$,xqcp2p$,xqcp2n$,xqnp2$, &
+    xqpp2$,qup2n3$,qup2n4$,qurp2p$,esnip2$,resp2m$,sdop2$,sump3$, &
+    q10p3$,srsp3$,pu_eap3$,pu_rap3$,qnlp3c$,qplp3c$,xqcp3p$,xqcp3n$, &
+    xqnp3$,xqpp3$,qup3n3$,qup3n4$,qurp3p$,esnip3$,resp3m$,sdop3$, &
+    sump4$,q10p4$,srsp4$,pu_eap4$,pu_rap4$,qnlp4c$,qplp4c$,xqcp4p$, &
+    xqcp4n$,xqnp4$,xqpp4$,qup4n3$,qup4n4$,qurp4p$,esnip4$,resp4m$, &
+    seop4$,sdop4$
+    REAL :: clpii$,rupii$,peir_eow$,addepth$,qnrpic$,qprpic$,sump1$, &
+    q10p1$,srsp1$,pu_eap1$,pu_rap1$,chp1s$,qnlp1c$,qplp1c$,xqcp1p$, &
+    xqcp1n$,xqnp1$,xqpp1$,qup1n3$,qup1n4$,qurp1p$,qsp1c$,esnip1$, &
+    resp1m$,sdop1$,sump2$,q10p2$,srsp2$,pu_eap2$,pu_rap2$,qnlp2c$, &
+    qplp2c$,xqcp2p$,xqcp2n$,xqnp2$,xqpp2$,qup2n3$,qup2n4$,qurp2p$, &
+    esnip2$,resp2m$,sdop2$,sump3$,q10p3$,srsp3$,pu_eap3$,pu_rap3$, &
+    qnlp3c$,qplp3c$,xqcp3p$,xqcp3n$,xqnp3$,xqpp3$,qup3n3$,qup3n4$, &
+    qurp3p$,esnip3$,resp3m$,sdop3$,sump4$,q10p4$,srsp4$,pu_eap4$, &
+    pu_rap4$,qnlp4c$,qplp4c$,xqcp4p$,xqcp4n$,xqnp4$,xqpp4$,qup4n3$, &
+    qup4n4$,qurp4p$,esnip4$,resp4m$,seop4$,sdop4$
+    INTEGER :: limnut$,iswltyp$,iswtpii$
+     
+!      REAL timcos,timser,timsin
+!      external timcos,timser,timsin

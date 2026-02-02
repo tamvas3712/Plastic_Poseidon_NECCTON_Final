@@ -1,0 +1,66 @@
+!! @file ibmvar.fcm
+!! @brief IBM (Individual-Based Model) variable definitions for regular plastic simulation
+!! 
+!! @details This include file defines all variables used in the Lagrangian particle
+!! tracking system for the regular plastic pollution simulation. Variables are
+!! organized into common blocks for efficient memory management and include:
+!!
+!! Generic attributes:
+!! - nsi: Number of active Super Individuals (SIs)
+!! - species: Plastic type (1=microplastics, 2=macroplastics)
+!! - variant: Size class classification
+!! - nfi: Number of particles represented by each SI
+!! - xfi: Particle weight in grams
+!! - siz: Particle size in meters
+!! - icountdays: Days since particle release
+!! - gathered: Aggregation tracking
+!! - nschoo: School size for aggregation
+!!
+!! Spatial attributes:
+!! - xsi, ysi: Geographic coordinates (longitude, latitude)
+!! - isi, jsi: Grid indices for particle location
+!! - ref: Location status flag (0=sea, >0=beach, -1=bottom, -2=outside)
+!! - iarea: Initial release area identification
+!! - fdep: Depth in water column
+!! - topo: Bathymetry at particle location
+!! - rbt: Beach retention time
+!! - fou: Biofouling thickness
+!! - dista: Total distance traveled
+!!
+!! Movement attributes:
+!! - densa: Particle density
+!!
+!! @note All variables are dimensioned to nmax (maximum number of SIs)
+!! @see ibmvarFrag.fcm for fragmentation-enabled version
+!--IBM variables
+!--generic attributes
+    integer :: nsi, gathered
+    common /blkibm/ nsi                           ! number of SIs
+    integer :: variant,variant_p,nempty,species,icountdays,nschoo
+    real    :: nfi,xfi,siz
+    common /blkibm/ species(nmax)                     ! S.I species / used for type of plastic (micro/macro)
+    common /blkibm/ variant(nmax),variant_p(nmax)         ! S.I variant / used for size-type of plastic
+    common /blkibm/ nempty(nmax)                  ! index of non-active S.I
+    common /blkibm/ icountdays(nmax)              ! count days of SI at sea
+    common /blkibm/ nfi(nmax)                     ! number of particles in the SI
+    common /blkibm/ xfi(nmax)                     ! particle weight(gr)
+    common /blkibm/ siz(nmax)                     ! particle size(m)
+    common /blkibm/ gathered(nmax)                ! #of SI gathered (used in gather.F)
+    common /blkibm/ nschoo(nmax)                ! # of schools(fish version) per si, max 2 in gathersi
+
+!--space attributes
+    integer :: ref,isi,jsi,iarea
+    real    ::  xsi,ysi,fdep,ffsmi,topo,rbt,fou,dista
+    common /blkibm/ isi(nmax),jsi(nmax)           ! lower left grid point of S.I position
+    common /blkibm/ xsi(nmax),ysi(nmax)           ! lon,lat position of S.I
+    common /blkibm/ ref(nmax)                     ! flag for S.I location status (ref=0 at sea, ref>0 at beach, ref=-1 at bottom, ref=-2 outside boundaries)
+    common /blkibm/ iarea(nmax)                   ! init area of S.I (iarea=1 init background, iarea=2-5000 rivers, iarea=5000-8000 wwt, iarea>8000 beach/coast) 
+    common /blkibm/ fdep(nmax)                    ! depth(m) of S.I in the water column
+    common /blkibm/ topo(nmax)                    ! bathymetry(m) at SI location
+    common /blkibm/ rbt(nmax)                     ! time(hours) on beach
+    common /blkibm/ fou(nmax)                     ! biofouling thickness(m)
+    common /blkibm/ dista(nmax)                   ! travelled distance (m)
+
+!--movement attributes
+    real :: densa
+    common /blkibm/ densa(nmax)                   ! density

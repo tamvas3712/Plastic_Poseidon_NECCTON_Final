@@ -1,0 +1,48 @@
+!----IBM parameters
+
+
+!--generic
+    integer :: ibmsteps
+    parameter  ( ibmsteps=1 )                 !(3*1200=1hour)
+    real*4 :: d2s
+    parameter  ( d2s=86400.0d0)
+
+!--initial distribution in areas
+    integer :: pareas
+    parameter (pareas=5)
+!--initial number of SIs (x nareas)
+    integer :: nsiInit(nvariantsmax,nspecies)        !Initial number of Super Individuals
+    integer :: nskip
+    data nsiInit(1:nvariants1,1)/1,1,1,1,1,1/             !Micro (nano,micro size)
+    data nsiInit(1:nvariants2,2)/1,1,1,1,1/       !Macro (type1, type2)
+    parameter  (nskip=1)                      !# skip every nskip to leave empty SIs initially
+      
+    integer :: icvariant
+    common /blkibm/ icvariant(nvariantsmax,nspecies)  !used for initial SI numbering
+
+!--maximum number of SIs allowed for every variant (if bigger merge in routine gather)
+    integer :: nsiVariants(1:nvariantsmax,nspecies)
+    data nsiVariants(1:nvariants1,1)/20000,20000,60000,140000,40000,40000/    ! Micro
+!    integer :: nsiVariants(1:52,nspecies)
+!    data nsiVariants(1:52,1)/15000,15000, &
+!    15000,15000,15000,15000,15000,15000,15000,15000,15000,15000,&
+!    15000,15000,15000,15000,15000,15000,15000,15000,15000,15000,&
+!    15000,15000,15000,15000,15000,15000,15000,15000,15000,15000,&
+!    15000,15000,15000,15000,15000,15000,15000,15000,15000,15000,&
+!    15000,15000,15000,15000,15000,15000,15000,15000,15000,15000/
+
+
+    data nsiVariants(1:nvariants2,2)/20000,20000,20000,20000,20000/    ! Macro
+   
+    integer :: nsiVariantsCoast(1:nvariantsmax,nspecies) 
+    data nsiVariantsCoast(1:nvariants1,1)/10000,10000,10000,10000,10000,10000/    ! Micro
+    data nsiVariantsCoast(1:nvariants2,2)/8000,8000,8000,8000,8000/    ! Macro
+
+
+       real :: distmin(nvariantsmax),distmax(nvariantsmax)
+       data distmin/0.5,0.5,0.5,0.5,0.5,0.5/
+       data distmax/200.,200.,200.,200.,200.,200./
+
+!        real :: distmin,distmax
+!        data distmin/0.5/
+!        data distmax/200./

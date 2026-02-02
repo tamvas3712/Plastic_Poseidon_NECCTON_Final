@@ -1,0 +1,144 @@
+!///////////////////////////////////////PLASTICS PARAMETERS\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+!--Initial weight/particle(gr)>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+    real ::  xfiInit(nvariantsmax,nspecies)                    !Initial weight(gr)
+!--Micro-------------------------------------------------------------------------------------
+    data xfiInit(1:nvariants1,1)/0.000000063,0.000004, &
+    0.00002,0.000063,0.0005,0.004,0.008/
+!--Macro-------------------------------------------------------------------------------------
+    data xfiInit(1:nvariants2,2)/0.1,1.,15.,5.,4./
+
+!----------------------------------------------------------------------------------------------
+!--Initial (background concentration>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+    real :: nfiInit(nvariantsmax,nspecies)                    !Initial number of particles per SI
+    real :: nfiInitCoast(nvariantsmax,nspecies)                    !Initial number of particles per coastal SI
+    real :: factorBiom(nspecies)
+
+!--Micro-------------------------------------------------------------------------------------
+    data nfiInit(1:nvariants1,1)/0.3e+7,0.3e+7,        & ! x0.01 = background concentration (#/Km2 from data median)
+        0.16e+7,0.16e+7,0.16e+7,0.16e+7,0.16e+7/  !same contribution 0.25/0.25/0.25/0.25 from conc=1./dia05(i).^1.3; Assuming total=60000 #/Km2 (median from data)
+! 0.15e+7,0.15e+7,0.15e+7,0.15e+7/  !same contribution 0.25/0.25/0.25/0.25 from conc=1./dia05(i).^1.3; Assuming total=60000 #/Km2 (median from data)
+      data nfiInitCoast(1:nvariants1,1)/1.25e+8,1.25e+8,1.e+7,6.2e+6,2.57e+6,1.e+6,1.e+6/
+
+      data factorBiom(1)/1./                           !factor adjusting total biomass
+
+!--Macro-------------------------------------------------------------------------------------
+    data nfiInit(1:nvariants2,2)/600000.,30000.,500.,500.,500./ !x0.01 = background concentration (#/Km2 from data median)
+      data nfiInitCoast(1:nvariants2,2)/5000.,4100.,3900.,4800.,3400./
+      data factorBiom(2)/1./                     !factor adjusting total biomass  
+
+
+!-->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+!--Particle characteristics
+    real :: diam(nvariantsmax,nspecies) !particle mean diameter
+    real :: diam1(nvariantsmax,nspecies),diam2(nvariantsmax,nspecies) !particle min/max diameter
+    data diam(1:nvariants1,1)/ 5.e-5,  2.e-4,  3.5e-4, 5.e-4,  10.e-4,  20.e-4,  40.e-4/!small micro 50um, 200um,large micro(>300um)  350um,500um,1000um,2000um
+    data diam1(1:nvariants1,1)/3.e-4,  5.e-4,  8.0e-4, 16.e-4, 30.e-4,  30.e-4,  30.e-4/    !10um,100um,300um,400um,600um,1000um
+    data diam2(1:nvariants1,1)/5.e-4,  8.e-4,  16.e-4, 30.e-4, 50.e-4,  50.e-4,  50.e-4/  !100um,300um,400um,600um,1000um,5000um
+!new must change binning routine in readIBMFrag.f90
+!new    data diam1(1:nvariants1,1)/1.e-15, 1.e-4,  3.e-4,  4.e-4,  6.e-4,   14.e-4,  26.e-4/    !10um,100um,300um,400um,600um,1000um
+!new    data diam2(1:nvariants1,1)/1.e-4,  3.e-4,  4.e-4,  6.e-4,  14.e-4,  26.e-4,  50.e-4/  !100um,300um,400um,600um,1000um,5000um
+ 
+
+!--macro 5mm-5cm (1cm), 5-20cm (10cm), >20cm
+    !data diam(1:nvariants2,2)/1.e-2,1.e-1,2.e-1,0.0067,2.e-1/ !using equivalent sphere diam for plastic bag
+                                              !bag=pi*D1^2*h=4/3*pi*D2^3, D1=20cm,h=1.5e-5=>D2=0.0067m
+    data diam(1:nvariants2,2)/1.e-2,1.e-1,2.e-1,2.e-1,2.e-1/
+    data diam1(1:nvariants2,2)/5.01e-3,2.01e-2,2.e-1,2.e-1,2.e-1/ 
+    data diam2(1:nvariants2,2)/2.00e-2,2.e-1,4.e-1,4.e-1,4.e-1/
+
+    real :: dens(nvariantsmax,nspecies)       !particle density (kg/m3)
+    real :: denf                          !biofilm density (kg/m3) (Cubarenko 2016)
+    real :: Tsat(nvariantsmax,nspecies)       !time to sink for macro biofouling (days)
+    real :: thic                          !plastic bag/film thickness
+    real :: bacmax                        !maximum bacteria concentration (mgC/m3)
+    real :: bacmean                       !mean bacteria concentration (mgC/m3)
+    real :: dh0max50                      !maximum biofilm growth (m/day) for size 50um and bac=bacmean
+
+    real :: weightloss(nvariantsmax,nspecies) !particle weight loss rate (%/day) 
+    real :: h0(nvariantsmax,nspecies)         !maximum biofouling thickness (m)      
+
+    data dens(1:nvariants1,1)/960.,960.,960.,960.,960.,960.,960./ !micro
+    data dens(1:nvariants2,2)/960.,960.,920.,920.,360./      !macro
+    data denf/1500./                                  
+    data Tsat(1:nvariants2,2)/120.,150.,60.,90.,60./         !macro
+    data thic/25.e-6/
+    data bacmax/15./
+    data bacmean/9.5/
+    data dh0max50/7.7e-6/
+
+!    data Tsat(1:nvariants2,2)/120.,200.,60.,120.,60./
+!    data Tsat(1:nvariants2,2)/150.,200.,60.,120.,60./
+!-NOT USED
+!     data weightloss(1:nvariants1,1)/0.8e-3,0.4e-3/                       !nano =6.%/month micro=3%/month (Fazey and Ryan 2016)
+!     data weightloss(1:nvariants2,2)/0.4e-4,0.4e-4,0.4e-4,0.2e-3,0.4e-4/  !bags=1.5%/month, other=3%/year !
+!     data weightloss(1:nvariants1,1)/0.5e-3,0.5e-3/                       !nano =1.5%/month micro=3%/year !Artham2009, Harshvardhan2013
+!     data weightloss(1:nvariants2,2)/0.8e-4,0.8e-4,0.8e-4,0.5e-3,0.8e-4/  !bags=1.5%/month, other=3%/year !
+!-NOT USED (calculated in lagr_move.F)   
+!     data h0(1:nvariants1,1)/13.e-7,16.e-6/         !1.5 x Critical thickness (Chubarenko 2016)
+!     data h0(1:nvariants2,2)/0.16e-4,0.,0.,4.4e-6, 0./   !Bag/h_cri=thic/2*(denw-den)/(denf-denw)=3.e-6
+!     data Tsat(1:nvariants1,1)/2.,45./
+!     data Tsat(1:nvariants2,2)/150.,210.,60.,90.,60./
+
+
+!--wind drag--------------------------------------------------------------------
+    real :: A_air(nvariantsmax,nspecies),A_water(nvariantsmax,nspecies) !particle surface above/below sea normal to wind
+    data A_air(1:nvariants1,1)/0.,0.,0.,0.,0.,0.,0./            !micro
+    data A_water(1:nvariants1,1)/1.0,1.0,1.0,1.0,1.0,1.0,1.0/ !micro
+     
+    data A_air(1:nvariants2,2)/0.,0.,1.,0.,3./               !macro
+    data A_water(1:nvariants2,2)/1.0,1.0,1.0,1.0,1.0/        !macro
+
+!--wind/wave flags------------------------------------------------------------
+    logical :: wavesp(nvariantsmax,nspecies),windp(nvariantsmax,nspecies)
+    data wavesp(1:nvariants1,1)/.true.,.true.,.true.,.true.,.true.,.true.,.true./   !micro
+    data windp(1:nvariants1,1)/.false.,.false.,.false.,.false.,.false.,.false.,.false./
+    data wavesp(1:nvariants2,2)/.true.,.true.,.true.,.true.,.true./          !macro
+    data windp(1:nvariants2,2)/.false.,.false.,.true.,.false.,.true./
+
+!--beaching
+    real :: rtime(nvariantsmax,nspecies)  !retention time (beaching hours)
+    real :: burial(nvariantsmax,nspecies)! burial rate during retention time
+     
+!--residence time
+    data rtime(1:nvariants1,1)/48.,48.,48.,48.,48.,48.,48./  !Frag diff,not defined, why?
+    data rtime(1:nvariants2,2)/20.,30.,50.,50.,50./
+
+!--burial (calculated in prepNetcdfplastic/prepare_netcdfPOMibmplasticaddBeach.f)
+    data burial(1:nvariants1,1)/0.002,0.002,0.002,0.002,0.002,0.002,0.002/
+    data burial(1:nvariants2,2)/0.0006,0.0002,0.003,0.003,0.003/
+
+
+!--fragmentation
+      real :: seafrag(nvariantsmax,nspecies) !aging accumulation scaling factor at sea (dimensionless), particles age much less than the beach
+      real :: tfrag(nvariantsmax,nspecies)   !time (years) for fragmentation 
+      real :: FragWWT(nvariantsmax,nspecies) !factor on sources age WWT
+      real :: FragRivMicro(nvariantsmax,nspecies) !factor on sources age River 
+      real :: FragRivMacro(nvariantsmax,nspecies) !factor on sources age River
+      real :: FragBea(nvariantsmax,nspecies) !factor on sources age Beach
+
+      data seaFrag(1:nvariants1,1)/0.1,0.1,0.1,0.1,0.1,0.1,0.1/
+      data seaFrag(1:nvariants2,2)/0.1,0.1,0.1,0.1,0.1/
+!      data tFrag(1:nvariants1,1)/4.,4.,4.,4.,4.,4.,4./
+!      data tFrag(1:nvariants2,2)/4.,4.,4.,4.,4./
+      data tFrag(1:nvariants1,1)/0.84,0.84,0.84,0.84,0.84,0.84,0.84/
+      data tFrag(1:nvariants2,2)/0.84,0.84,0.84,0.84,0.84/
+!      data tFrag(1:nvariants2,2)/0.8,0.7,0.6,0.6,0.6/
+
+      data FragWWT(1:nvariants1,1)/0.2,0.2,0.2,0.2,0.2,0.2,0.2/
+      data FragBea(1:nvariants2,2)/0.4,0.4,0.4,0.4,0.4/
+      data FragRivMicro(1:nvariants1,1)/0.4,0.4,0.4,0.4,0.4,0.4,0.4/
+      data FragRivMacro(1:nvariants2,2)/0.4,0.4,0.4,0.4,0.4/
+
+!--Sources
+      real :: riverMacro(nvariants2)         !contribution from different sizes
+      real :: riverMacro20(nvariants2)            !contribution from different types of >20cm plastic (bottles,bags,foam)
+      real :: beachMacro(nvariants2)         !contribution from different sizes
+      real :: beachMacro20(nvariants2)            !contribution from different types of >20cm plastic (bottles,bags,foam)
+
+      data riverMacro(1:nvariants2) /0.946,0.0475,0.0065,0.0065,0.0065/
+      data riverMacro20(1:nvariants2) /1.,1.,0.4,0.3,0.3/
+
+      data beachMacro(1:nvariants2) /0.946,0.047,0.008,0.008,0.008/
+      data beachMacro20(1:nvariants2) /1.,1.,0.25,0.5,0.25/
+

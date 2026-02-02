@@ -1,0 +1,17 @@
+!*************************************************************
+!*  File: ndanut_morf.dat                                   **
+!*  morphological parameters for benthic nutrient dynamics  **
+!*  9 Sep 1992                                              **
+!*************************************************************
+
+!*************************************************************
+    write(*,*)'TEST',n_comp
+    do i=1,n_comp
+        poro$(i)= 0.0
+        pm1$(i) = 0.0
+        if (iben$(i) > 0) then
+            poro$(i) = 0.4
+            pM1$(i) = 100.0
+        endif
+    enddo
+

@@ -1,0 +1,31 @@
+!***********************************************************************
+!*  This file specifies the feeding matrix and preferences            **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+    suP2_Z6$ =  0.3
+    suP3_Z6$ =  0.8
+    suZ6_Z6$ =  0.2
+    suB1_Z6$ =  0.5
+
+    suP1_Z5$ =  0.3
+    suP2_Z5$ =  1.0
+    suP3_Z5$ =  0.0
+    suP4_Z5$ =  0.3
+    suZ5_Z5$ =  1.0
+    suZ6_Z5$ =  1.0
+    suB1_Z5$ =  0.0
+
+    suP1_Z4$ =  1.0
+    suP2_Z4$ =  0.0
+    suP3_Z4$ =  0.0
+    suP4_Z4$ =  1.0
+    suZ5_Z4$ =  0.5
+    suZ6_Z4$ =  0.2
+    suB1_Z4$ =  0.0
+    suR6_Z4$ =  0.0
+    suZ4_Z4$ =  0.5

@@ -1,0 +1,16 @@
+    integer :: nspecies                           !micro, macro
+    integer :: nvariantsmax,nvariants1,nvariants2             !nano/micro & macro 5mm-2cm, 2cm-20cm, >20cm (bottle, bag, foam)
+
+    parameter  (nspecies=2)
+    integer :: nvariants(nspecies)                    !number of variant classes
+    data nvariants/7,5/
+    parameter (nvariantsmax=7,nvariants1=7,nvariants2=5)
+
+    integer :: nmax
+    parameter  (nmax=1000000)                     !maximum number of Super Individual
+
+    include 'ibmFrag.dat'
+    include 'ibmvarFrag.fcm'
+    include 'plasticparamsFrag.dat'
+
+    include 'diagn.h'

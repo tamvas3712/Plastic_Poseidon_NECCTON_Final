@@ -1,0 +1,26 @@
+!************************************************************************
+! VALUES READ FROM pel.dat
+!************************************************************************
+! ************************************************************************
+! **  ndzpel.dat      general parameters for the pelagic models         **
+! ************************************************************************
+! **  generic model derived from ersem v11                              **
+! **  built by jerry blackford, plymouth marine laboratory              **
+! **  email jcb@pml.ac.uk                                               **
+! **  october 1997                                                      **
+! ************************************************************************
+! #def-par
+! *************** bacterial parameters ***********************************
+! ub1c_o2$ = 0.1115625  * conversion of c (produced) into ox
+! urb1_o2$ = 0.1040625  * conversion of c (respired) into ox
+! ************* conversion factors ***************************************
+! uhp1c$   = 25.0       * conversion factor chlorophyll-a to p1c(i)
+! uhp2c$   = 50.0       * conversion factor chlorophyll-a to p2c(i)
+! uhp3c$   = 50.0       * conversion factor chlorophyll-a to p3c(i)
+! uhp4c$   = 50.0       * conversion factor chlorophyll-a to p3c(i)
+! ************ air-sea gas exchange parameters ***************************
+    COMMON/pel/ub1c_o2$,urb1_o2$,uhp1c$,uhp2c$,uhp3c$,uhp4c$ &
+    , pCO2air$
+    REAL*8 :: ub1c_o2$,urb1_o2$,uhp1c$,uhp2c$,uhp3c$,uhp4c$ &
+    ,pCO2air$
+     

@@ -1,0 +1,46 @@
+!***********************************************************************
+!*  mesozoo.dat                                                       **
+!*  data file for mesozooplankton predation model                     **
+!***********************************************************************
+!*  Generic model derived from ERSEM v11                              **
+!*  Built by Jerry Blackford, Plymouth Marine Laboratory              **
+!*  Email jcb@pml.ac.uk                                               **
+!*  October 1997                                                      **
+!***********************************************************************
+
+
+! DEF-PAR
+
+!        chuZ4c$    =  35.0
+    chuZ4c$    =  25.0
+!       chuZ4c$    =  50.0
+! food concentration where relative uptake is .5
+    sumZ4$     =  0.7
+!       sumZ4$     =  0.5
+! max. relative daily uptake as a fraction of biomass
+    puZ4$      =  0.6
+! mesoplankton assimilation efficiency
+    q10Z4$     =  2.1
+! Q10 value for Z4
+    srsZ4$     =  0.02
+! Respiration rate of Z4 at 10 deg. Cels.
+    pu_eaZ4$   =  0.5
+! excreted fraction of uptake (activity excretion)
+    pu_eaRZ4$  =  0.9
+! excreted fraction of uptake (activity excretion)
+!	minfoodZ4$ =  10.0
+!        minfoodZ4$ =  2.0
+    minfoodZ4$ =  1.0
+! feeding threshold
+    sdZ4o$     =  0.25
+! mortality due to oxygenlimitation
+    sdZ4$      =  0.01
+!       sdZ4$      =  0.05
+! Temp. indep. mortality
+    pe_R1Z4$   =  0.5
+! fraction of excretion by Z4 going to R1
+    chrZ4o$    =  7.8125
+! oxygen SATURATION where respiration is .5
+
+! OTE chuZ4c$ / puz4 value is for compilation only****************************
+! hese need re-parameterisation

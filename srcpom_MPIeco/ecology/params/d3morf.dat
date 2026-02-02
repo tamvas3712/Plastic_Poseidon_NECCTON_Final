@@ -1,0 +1,42 @@
+!***********************************************************************
+!*  d3morf.dat      general parameters for the morphologic model    **
+!***********************************************************************
+
+! nteger parameters:
+! def-int-par
+! umber of boundaries:(but not used in this version)
+    n_bound$=20
+
+! def-par
+
+! Constants to calculate the the vertical extinction coefficient in the
+
+! water column:
+    do i=1,n_comp
+              
+    !	  EPS0$(i)=0.09
+        EPS0$(i)=0.04
+    enddo
+! (1/m)
+    EPSP1$=.5E-3
+! (m2/mgC)
+    EPSP2$=.4E-3
+! (m2/mgC)
+    EPSP3$=.4E-3
+! (m2/mgC)
+    EPSP4$=.4E-3
+! (m2/mgC)
+    EPSR6$=.1E-3
+! (m2/mgC)
+!	EPSESS$= .04E-03
+    EPSESS$= .07E-03
+! Contribution of SILT to light extinction (m2/mg)
+    do i=1,n_upper$
+        xcloud$(i)= 0.0
+        xlatit$(i)= 39.0
+    enddo
+
+    do i=1,n_comp
+        ESS$(i)=250.
+    !         ESS$(i)=1000.
+    enddo

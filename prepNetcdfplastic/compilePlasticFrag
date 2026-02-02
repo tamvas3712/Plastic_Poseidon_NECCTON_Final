@@ -1,0 +1,42 @@
+dir=/opt/netcdf/
+#
+#### compile common modules
+ifort -mcmodel medium -shared-intel -c poseidon_common_subroutines.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf
+ifort -mcmodel medium -shared-intel -c ibm_common_subroutines.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf
+
+####PRE-PROCESSING
+##T,S CLIMATOLOGY, makes original pom.ts_clim.nc 
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMclim prepare_netcdfPOMclim.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+##GRID, makes original pom.grid.nc
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMgrid prepare_netcdfPOMgrid.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+#WRITE restart.nc from RESTART
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMrestart prepare_netcdfPOMrestart.f90  -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+#WRITE initial IBM pom.ibm.nc (the first one)
+ifort -save -align -zero -mcmodel large -shared-intel -o ../bin/prepare_netcdfPOMibmplastic prepare_netcdfPOMibmplasticFrag.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o
+
+
+####RUN-TIME
+##ATMOS, makes pom.atmos.nc (wind etc.) 
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMatmos prepare_netcdfPOMatmos.f90  -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMatmosWind prepare_netcdfPOMatmosWind.f90  -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+ifort -mcmodel medium -shared-intel -o ../bin/prepare_netcdfPOMwave prepare_netcdfPOMwaveInterp.f90  -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+#WRITE FISH/Plastic output. takes pom.ibmplastic.nc, makes a binary file, and gathers SIs as well.
+#ifort -mcmodel medium -shared-intel -o ../bin/write_netcdfPOMibmplasticOrigin write_netcdfPOMibmplasticOrigin.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o 
+ifort -mcmodel medium -shared-intel -o ../bin/write_netcdfPOMibmplastic write_netcdfPOMibmplasticFrag.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o
+
+
+#ADD SIs from Sources
+#This is a code to trace all SIs to their origin. This code is much more data intensive, because it stores data on where the SI came from. 
+#ifort -mcmodel large -shared-intel -O3 -o ../bin/prepare_netcdfPOMibmplasticaddAllOrigin prepare_netcdfPOMibmplasticaddAllOrigin.f90 gatherIBMsOrigin.F90  -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o #not working
+
+##addRiver add sources of plastic from Rivers. This is done every day 
+ifort -mcmodel large -shared-intel -O3 -o ../bin/prepare_netcdfPOMibmplasticaddRiver prepare_netcdfPOMibmplasticaddRiverFrag.f90 gatherIBMsFrag.F90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o
+#This adds plastics from Waste Water treatment plants. Here we have only microplastics added to the simulation.
+ifort -mcmodel large -shared-intel -O3 -o ../bin/prepare_netcdfPOMibmplasticaddWWT prepare_netcdfPOMibmplasticaddWWTFrag.f90 gatherIBMsFrag.F90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o
+#This adds macroplastics to the simulation from coastal cities. Also it implements burial for micro and macroplastics on the beach, as well as bottle sinking due to loss of trapped air.
+ifort -mcmodel large -shared-intel  -O3 -o ../bin/prepare_netcdfPOMibmplasticaddBeach prepare_netcdfPOMibmplasticaddBeachFrag.f90 gatherIBMsFrag.F90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o ibm_common_subroutines.o
+
+
+#WRITE HYDRO OUTPOUT and Boundary Conditions BCs
+ifort -mcmodel medium -shared-intel -o ../bin/write_netcdfPOMhydro write_netcdfPOMhydro.f90 -L${dir}lib/  -I${dir}include/ -L${dir}lib/ -lnetcdff -lnetcdf poseidon_common_subroutines.o
+
