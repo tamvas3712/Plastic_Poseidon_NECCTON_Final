@@ -77,25 +77,22 @@ latitudes = np.linspace(ybot, ybot + (jm - 1) * ys, jm)  # Linear space for lati
 print("Longitude values (before any adjustments):")
 print(longitudes)
 
-# Define microplastic and macroplastic variables (metadata) - CORRECTED to match Fortran binning
+# Expected bin boundaries (must match plasticparamsFrag.dat diam1/diam2): 0.3-0.4, 0.4-0.6, 0.6-1.5, 1.5-2.5, 2.5-5.0 mm
+# Fortran variant 3->Micropl1, 4->Micropl2, 5->Micropl3, 6->Micropl4, 7->Micropl5
+# Define microplastic and macroplastic variables (metadata) - matches plasticparamsFrag.dat binning
 # nvariants(1) = 7 (microplastics), nvariants(2) = 5 (macroplastics)
-# SI compliant units: m-2 for surface, m-3 for water column
-# Size ranges based on readIBMFragMonthly.f90 binning logic (lines 314-334):
-# Micro1: <125μm range (50μm representative), Micro2: 125-300μm (200μm), 
-# Micro3: 300-400μm (350μm), Micro4: 400-600μm (500μm), 
-# Micro5: 600-1500μm/0.6-1.5mm (1mm), Micro6: 1500-2500μm/1.5-2.5mm (2mm),
-# Micro7: 2500-5000μm/2.5-5mm (4mm)
+# SI compliant units: item m-2 for surface, item m-3 for water column
 micro_vars_surface = {
-    "Micropl1": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.3-0.5mm in Sea Water",
+    "Micropl1": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.3-0.4mm in Sea Water",
+                 "surface_concentration_of_microplastic_class1_in_sea_water", "item m-2"),
+    "Micropl2": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.4-0.6mm in Sea Water",
                  "surface_concentration_of_microplastic_class2_in_sea_water", "item m-2"),
-    "Micropl2": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.5-0.8mm in Sea Water",
+    "Micropl3": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.6-1.5mm in Sea Water",
                  "surface_concentration_of_microplastic_class3_in_sea_water", "item m-2"),
-    "Micropl3": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 0.8-1.6mm in Sea Water",
+    "Micropl4": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 1.5-2.5mm in Sea Water",
                  "surface_concentration_of_microplastic_class4_in_sea_water", "item m-2"),
-    "Micropl4": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 1.6-3.0mm in Sea Water",
-                 "surface_concentration_of_microplastic_class5_in_sea_water", "item m-2"),
-    "Micropl5": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 3.0-5.0mm in Sea Water",
-                 "surface_concentration_of_microplastic_class6_in_sea_water", "item m-2")
+    "Micropl5": ("Surface Concentration (integrated 0-30cm depth) of Microplastics with size 2.5-5.0mm in Sea Water",
+                 "surface_concentration_of_microplastic_class5_in_sea_water", "item m-2")
 }
 
 macro_vars = {
@@ -623,11 +620,11 @@ print(f"Macroplastics - Max monthly concentration: {macro_spatial_mean.max():.2e
 print("\n=== MICROPLASTIC SIZE CLASSES (based on readIBMFragMonthly.f90 binning) ===")
 print("✓ Micro1: <125μm range (50μm representative) - smallest microplastics")
 print("✓ Micro2: 125-300μm range (200μm representative)")
-print("✓ Micro3: 300-400μm range (350μm representative)")
-print("✓ Micro4: 400-600μm range (500μm representative)")
-print("✓ Micro5: 600-1500μm/0.6-1.5mm range (1mm representative)")
-print("✓ Micro6: 1500-2500μm/1.5-2.5mm range (2mm representative)")
-print("✓ Micro7: 2500-5000μm/2.5-5mm range (4mm representative) - largest microplastics")
+print("✓ Reported Micropl1: 0.3-0.4mm range (from variant 3)")
+print("✓ Reported Micropl2: 0.4-0.6mm range (from variant 4)")
+print("✓ Reported Micropl3: 0.6-1.5mm range (from variant 5)")
+print("✓ Reported Micropl4: 1.5-2.5mm range (from variant 6)")
+print("✓ Reported Micropl5: 2.5-5.0mm range - largest reported microplastics class (from variant 7)")
 print("\n=== PROCESSING FEATURES ===")
 print("✓ Correct binary reading structure matching Fortran code")
 print("✓ All 12 variants (7 micro surface + 5 macro) processed")

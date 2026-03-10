@@ -30,11 +30,12 @@
 !-->>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 !--Particle characteristics
-    real :: diam(nvariantsmax,nspecies) !particle diameter
+    real :: diam(nvariantsmax,nspecies) !particle mean diameter
     real :: diam1(nvariantsmax,nspecies),diam2(nvariantsmax,nspecies) !particle min/max diameter
     data diam(1:nvariants1,1)/ 5.e-5,  2.e-4,  3.5e-4, 5.e-4,  10.e-4,  20.e-4,  40.e-4/!small micro 50um, 200um,large micro(>300um)  350um,500um,1000um,2000um
-    data diam1(1:nvariants1,1)/3.e-4,  5.e-4,  8.0e-4, 16.e-4, 30.e-4,  30.e-4,  30.e-4/    !10um,100um,300um,400um,600um,1000um
-    data diam2(1:nvariants1,1)/5.e-4,  8.e-4,  16.e-4, 30.e-4, 50.e-4,  50.e-4,  50.e-4/  !100um,300um,400um,600um,1000um,5000um
+    !  Bins 1-5 used for variant assignment (readIBMFragMonthly): 0.3-0.4, 0.4-0.6, 0.6-1.5, 1.5-2.5, 2.5-5.0 mm
+    data diam1(1:nvariants1,1)/3.e-4,  4.e-4,  6.e-4,  1.5e-3, 2.5e-3,  2.5e-3,  2.5e-3/  !0.3,0.4,0.6,1.5,2.5 mm (bins 1-5)
+    data diam2(1:nvariants1,1)/4.e-4,  6.e-4,  1.5e-3, 2.5e-3, 5.e-3,   5.e-3,   5.e-3/  !0.4,0.6,1.5,2.5,5.0 mm (bins 1-5)
 !new must change binning routine in readIBMFrag.f90
 !new    data diam1(1:nvariants1,1)/1.e-15, 1.e-4,  3.e-4,  4.e-4,  6.e-4,   14.e-4,  26.e-4/    !10um,100um,300um,400um,600um,1000um
 !new    data diam2(1:nvariants1,1)/1.e-4,  3.e-4,  4.e-4,  6.e-4,  14.e-4,  26.e-4,  50.e-4/  !100um,300um,400um,600um,1000um,5000um

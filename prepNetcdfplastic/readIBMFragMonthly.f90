@@ -310,8 +310,7 @@ program read_and_export
             if(ii > im .OR. ii < 1 .OR. jj > jm .OR. jj < 1)goto 123
 
             !! Dynamic size-based variant assignment for microplastics (fragmentation feature)
-            !! Map to production (oldFortran) binning: reported Micropl1-5 correspond to imported variants 3-7.
-            !! Use diam1/diam2 thresholds from plasticparams to assign into variants consistent with old codebase.
+            !! Bins from plasticparamsFrag.dat diam1/diam2: 1=0.3-0.4mm, 2=0.4-0.6mm, 3=0.6-1.5mm, 4=1.5-2.5mm, 5=2.5-5.0mm
             if(nsp.eq.1)then
                 ! If the imported variant indicates an already-aged particle (>2), remap by size thresholds
                 if(ivariant.gt.2)then
